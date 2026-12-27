@@ -4,10 +4,13 @@ import React from "react";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import { BsArrowLeft } from "react-icons/bs";
 import Title from "@/components/base/Title";
+import CaseStudy from "@/components/projects/CaseStudy";
+import Gallery from "@/components/projects/Gallery";
 import ProjectCover from "@/components/projects/ProjectCover";
 import ProjectLinks from "@/components/projects/ProjectLinks";
 import { visibilityNotes } from "@/components/projects/ProjectCard";
 import { getProject, getProjectIds, type ProjectView } from "@/content/projects/load";
+import { siteUrl } from "@/content/site";
 
 type ProjectPageProps = { project: ProjectView };
 
@@ -22,12 +25,21 @@ export const getStaticProps: GetStaticProps<ProjectPageProps> = ({ params }) => 
 
 const ProjectPage = ({ project }: ProjectPageProps) => {
   const note = visibilityNotes[project.visibility];
+  const pageTitle = `${project.title} · Zobel Nguening`;
+  // Share images only exist for image covers; spec 003 will generate the others.
+  const shareImage =
+    project.cover.kind === "image" ? new URL(project.cover.image.src, siteUrl).href : undefined;
 
   return (
-    <article className="space-y-8 py-10">
+    <article className="space-y-10 py-10">
       <Head>
-        <title>{`${project.title} · Zobel Nguening`}</title>
+        <title>{pageTitle}</title>
         <meta name="description" content={project.summary} />
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={project.summary} />
+        <meta property="og:url" content={new URL(`/projects/${project.id}`, siteUrl).href} />
+        {shareImage && <meta property="og:image" content={shareImage} />}
       </Head>
 
       <Link
@@ -84,6 +96,27 @@ const ProjectPage = ({ project }: ProjectPageProps) => {
           </dd>
         </div>
       </dl>
+
+      <CaseStudy sections={project.caseStudy} />
+
+      {project.subprojects.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="font-barlowBold text-2xl">Sous-projets</h2>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {project.subprojects.map((subproject) => (
+              <li
+                key={subproject.name}
+                className="space-y-1 rounded-lg border p-4 border-slate-200 dark:border-slate-700"
+              >
+                <h3 className="font-barlowMedium text-lg">{subproject.name}</h3>
+                <p className="text-[15px] text-gray-600 dark:text-gray-300">{subproject.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <Gallery images={project.images} title={project.title} />
     </article>
   );
 };
