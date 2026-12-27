@@ -57,5 +57,5 @@ export default {
     },
   ],
   confidential: true,
-  featured: { order: 4 },
+  featured: { order: 3 },
 } satisfies ProjectInput;

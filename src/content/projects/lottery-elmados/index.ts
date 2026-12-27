@@ -16,5 +16,4 @@ export default {
   images: [
     { image: cover, alt: "Écran de gestion des joueurs de Lottery Elmados Consulting", format: "desktop" },
   ],
-  featured: { order: 3 },
 } satisfies ProjectInput;

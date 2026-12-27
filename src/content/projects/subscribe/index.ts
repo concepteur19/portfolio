@@ -20,5 +20,5 @@ export default {
     { image: cover, alt: "Tableau de bord de Subscribe listant des abonnements", format: "desktop" },
   ],
   logo,
-  featured: { order: 1 },
+  featured: { order: 4 },
 } satisfies ProjectInput;

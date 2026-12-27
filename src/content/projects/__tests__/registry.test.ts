@@ -51,6 +51,25 @@ describe("project registry", () => {
     }
   });
 
+  it("features Kibreeze, Connecteur360, MaxIt and Subscribe in that order", () => {
+    expect(getFeaturedProjects().map((project) => project.id)).toEqual([
+      "kibreeze",
+      "connecteur360",
+      "maxit",
+      "subscribe",
+    ]);
+  });
+
+  it.each(["wedding-passport", "whatsapp-qr", "kahak-residency"])(
+    "publishes %s without links or captures",
+    (id) => {
+      const project = getProjects().find((view) => view.id === id);
+      expect(project).toBeDefined();
+      expect(project?.links).toEqual([]);
+      expect(project?.images).toEqual([]);
+    },
+  );
+
   it("keeps hidden projects out of the list and features at most 4", () => {
     expect(getProjects().some((project) => project.id === "food-animation")).toBe(false);
     expect(getFeaturedProjects().length).toBeLessThanOrEqual(4);
