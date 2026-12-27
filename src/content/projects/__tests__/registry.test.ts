@@ -43,8 +43,11 @@ describe("project registry", () => {
       .map((line) => line.trim().toLowerCase())
       .filter((line) => line && !line.startsWith("#"));
     const serialized = JSON.stringify(getProjects()).toLowerCase();
+    // Whole words only, so that « helmet » (a security middleware) does not match a shorter term.
+    const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     for (const term of terms) {
-      expect(serialized.includes(term), "a confidential term appears in the content").toBe(false);
+      const wholeWord = new RegExp(`(?<![\\p{L}\\p{N}])${escape(term)}(?![\\p{L}\\p{N}])`, "u");
+      expect(wholeWord.test(serialized), "a confidential term appears in the content").toBe(false);
     }
   });
 
