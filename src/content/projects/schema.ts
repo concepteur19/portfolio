@@ -80,15 +80,6 @@ export const caseStudySections = [
   "learnings",
 ] as const;
 
-export const caseStudyTitles: Record<(typeof caseStudySections)[number], string> = {
-  context: "Contexte",
-  problem: "Problème",
-  role: "Mon rôle",
-  solution: "Solution",
-  results: "Résultats",
-  learnings: "Apprentissages",
-};
-
 export const projectSchema = z
   .strictObject({
     id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "identifiant kebab-case attendu"),
