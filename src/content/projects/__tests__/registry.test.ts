@@ -27,6 +27,27 @@ describe("project registry", () => {
     expect(registered).toEqual(folders);
   });
 
+  it("publishes the confidential MaxIt project without links", () => {
+    const maxit = getProjects().find((project) => project.id === "maxit");
+    expect(maxit?.visibility).toBe("confidential");
+    expect(maxit?.links).toEqual([]);
+    expect(maxit?.subprojects).toHaveLength(3);
+  });
+
+  // Local, uncommitted list (the repository is public): skipped when the file is absent.
+  const termsFile = path.resolve(projectsDir, "../../../docs/confidential-terms.txt");
+  it.skipIf(!fs.existsSync(termsFile))("contains none of the confidential terms", () => {
+    const terms = fs
+      .readFileSync(termsFile, "utf8")
+      .split("\n")
+      .map((line) => line.trim().toLowerCase())
+      .filter((line) => line && !line.startsWith("#"));
+    const serialized = JSON.stringify(getProjects()).toLowerCase();
+    for (const term of terms) {
+      expect(serialized.includes(term), "a confidential term appears in the content").toBe(false);
+    }
+  });
+
   it("keeps hidden projects out of the list and features at most 4", () => {
     expect(getProjects().some((project) => project.id === "food-animation")).toBe(false);
     expect(getFeaturedProjects().length).toBeLessThanOrEqual(4);
