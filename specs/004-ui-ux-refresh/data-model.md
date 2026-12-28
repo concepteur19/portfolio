@@ -18,6 +18,14 @@ Règles supplémentaires :
 - Projet confidentiel : l'illustration est permise (elle est générique par construction, FR-009), mais doit être `approved: true` pour s'afficher, comme toute illustration.
 - Le fichier SVG ne contient que des tracés : pas de texte, de police, d'image intégrée ni de couleur imposée. Un test le vérifie (absence de `<text`, `<image`, `<foreignObject`, `font-family`).
 
+## Featured (changé, dans `Project`)
+
+| Champ | Type | Règle |
+|---|---|---|
+| `featured.note` | texte, 1 à 60 caractères | facultatif ; annotation manuscrite dans la marge de l'accueil, à côté du projet mis en avant ; un fait, pas un slogan ; **une seule** sur l'ensemble des fiches (FR-020) |
+
+`ProjectView.featuredNote` l'expose. Sur l'accueil et dans les listes, l'annotation d'un croquis n'est pas affichée (elle reste sur la page du projet), pour garder une seule annotation par écran.
+
 ## ProjectCover (changé, dans `ProjectView`)
 
 Le visuel principal est résolu par le chargeur dans cet ordre (FR-006) :

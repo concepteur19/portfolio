@@ -246,6 +246,20 @@ description: "Task list for 004-ui-ux-refresh"
 
 ---
 
+## Phase 10: Revue critique de la première version (2026-12-28)
+
+**Purpose**: Zobel a demandé « tu ne penses pas pouvoir mieux faire ». Relecture des captures, six corrections validées par Zobel (points 1 à 6).
+
+- [X] T050 Make the margin one continuous red rule down each page: `notebook` utility in `src/styles/globals.css` (a `::before` on the edge of the 10rem column from 1024 px), applied to `/`, `/projects`, `/projects/<id>` and `/about`; `src/components/base/Margin.tsx` no longer draws a rule per block, and gets `collapseXl` for blocks set in a side column.
+- [X] T051 Give the lead featured project a full row on the home page (`ProjectFeature` in `src/components/projects/ProjectCard.tsx`): summary, role, technologies, « Lire l'étude de cas » and links beside its visual, frame, period and note in the margin; the other three below in a row. Add `featured.note` « texte, 1 à 60 caractères », « une seule sur l'ensemble des fiches » to `src/content/projects/schema.ts` and `load.ts` (`featuredNote`), with tests in `cover.test.ts`; Kibreeze : « conçu et livré seul, du besoin à la prod » (from its role, to validate by Zobel).
+- [X] T052 Redraw `src/components/sections/HeroSketch.tsx` as the pitch in four steps (checklist, mini app, servers, dashboard), each group drawn in turn through `--step` (one orchestrated animation, about 2.5 s, none under reduced motion).
+- [X] T053 Stop showing empty frames: cards and the new notebook entries (`ProjectEntry`, `/projects`) show a visual only when `hasVisual`; links become ink text links on one line (`ProjectLinks.tsx`), « Démo hors ligne » kept for archived links (spec 002).
+- [X] T054 Hide the hero sketch under 640 px so the projects start right after the first screen (title of the section at 636 px on a 360 × 640 screen).
+- [X] T055 Tighten the copy: current job as « Aujourd'hui chez INGSi (Sprint Pay), en mission pour Orange Cameroun, Digital Factory. »; the decorative annotation « ceux dont je suis le plus fier » is removed; sketch annotations are hidden in lists (one handwritten note per screen).
+  - Note : hauteur de l'accueil à 1440 px : 2 263 px sans croquis validés, 2 207 px avec les trois croquis mis en avant validés (mesure faite en local avec `approved` temporaire, annulé), objectif SC-003 ≤ 2 250. Aucun débordement à 360 et 1024 px. HTML généré : un `h1` par page, aucun lien imbriqué, aucun identifiant en double, aucun tiret long, 0 terme confidentiel.
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies
