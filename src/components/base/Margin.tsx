@@ -6,27 +6,30 @@ type MarginProps = {
   children: React.ReactNode;
   as?: "section" | "div" | "li";
   className?: string;
+  /** Drop the margin column from 1280 px up, for a block set in a side column. */
+  collapseXl?: boolean;
   "aria-labelledby"?: string;
 };
 
 // "Margin + content" row of the notebook layout (spec 004, research R6). At 1024 px and
-// up the margin is a left column behind the red rule; below, it sits above the block in
-// small type and the rule becomes a short horizontal stroke.
+// up the margin is the left column, and the page wrapper (.notebook) draws one continuous
+// red rule on its edge; below, the margin note sits above the block after a short stroke.
 const Margin: React.FC<MarginProps> = ({
   margin,
   children,
   as: Tag = "div",
   className = "",
+  collapseXl = false,
   "aria-labelledby": labelledBy,
 }) => (
   <Tag
     aria-labelledby={labelledBy}
-    className={`grid gap-y-2 lg:grid-cols-[10rem_minmax(0,1fr)] ${className}`}
+    className={`grid gap-y-2 lg:grid-cols-[10rem_minmax(0,1fr)] ${collapseXl ? "xl:grid-cols-1" : ""} ${className}`}
   >
     <div
-      className={`text-sm text-pencil lg:border-r-2 lg:border-margin lg:pr-5 lg:text-right ${
+      className={`text-sm text-pencil lg:pr-5 lg:text-right ${
         margin ? "" : "max-lg:hidden"
-      }`}
+      } ${collapseXl ? "xl:hidden" : ""}`}
     >
       <span
         aria-hidden="true"
@@ -34,7 +37,7 @@ const Margin: React.FC<MarginProps> = ({
       />
       {margin}
     </div>
-    <div className="min-w-0 lg:pl-8">{children}</div>
+    <div className={`min-w-0 lg:pl-10 ${collapseXl ? "xl:pl-0" : ""}`}>{children}</div>
   </Tag>
 );
 

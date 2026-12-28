@@ -3,6 +3,7 @@ import Link from "next/link";
 import React from "react";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import { BsArrowLeft } from "react-icons/bs";
+import Margin from "@/components/base/Margin";
 import CaseStudy from "@/components/projects/CaseStudy";
 import Gallery from "@/components/projects/Gallery";
 import ProjectCover from "@/components/projects/ProjectCover";
@@ -28,7 +29,7 @@ const ProjectPage = ({ project }: ProjectPageProps) => {
     project.cover.kind === "image" ? new URL(project.cover.image.src, siteUrl).href : undefined;
 
   return (
-    <article className="space-y-8 py-10">
+    <article className="notebook py-10">
       <Head>
         <title>{pageTitle}</title>
         <meta name="description" content={project.summary} />
@@ -39,28 +40,31 @@ const ProjectPage = ({ project }: ProjectPageProps) => {
         {shareImage && <meta property="og:image" content={shareImage} />}
       </Head>
 
-      <Link
-        href="/projects"
-        className="inline-flex min-h-11 items-center gap-2 font-medium text-ink underline-offset-4 hover:underline"
+      <Margin
+        margin={
+          <Link
+            href="/projects"
+            className="inline-flex min-h-11 items-center gap-2 font-bold text-ink underline decoration-rule decoration-2 underline-offset-4 hover:decoration-ink"
+          >
+            <BsArrowLeft aria-hidden="true" /> Tous les projets
+          </Link>
+        }
       >
-        <BsArrowLeft aria-hidden="true" /> Tous les projets
-      </Link>
-
       {/* Spec 004, FR-008: one column on mobile (facts right after the summary), two columns
           on wide screens with the facts panel on the right, in view while scrolling. */}
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr]">
-        <header className="min-w-0 space-y-4 lg:col-start-1">
+      <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_20rem] xl:grid-rows-[auto_1fr]">
+        <header className="min-w-0 space-y-4 xl:col-start-1">
           <h1 className="text-2xl font-extrabold tracking-tight text-balance md:text-3xl">
             {project.title}
           </h1>
           <p className="max-w-[70ch] text-lg text-pencil">{project.summary}</p>
         </header>
 
-        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div className="xl:col-start-2 xl:row-span-2 xl:row-start-1">
           <ProjectFacts project={project} />
         </div>
 
-        <div className="min-w-0 space-y-10 lg:col-start-1">
+        <div className="min-w-0 space-y-10 xl:col-start-1">
           {/* A large visual only when there is something to show (US2 scenario 4). */}
           {project.hasVisual && (
             <ProjectCover
@@ -92,6 +96,7 @@ const ProjectPage = ({ project }: ProjectPageProps) => {
           <Gallery images={project.images} title={project.title} />
         </div>
       </div>
+      </Margin>
     </article>
   );
 };

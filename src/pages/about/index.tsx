@@ -48,7 +48,7 @@ export const getStaticProps: GetStaticProps<AboutProps> = () => {
 // About page of spec 004 (FR-022): presentation, detailed career, every skill by domain,
 // education, then contact and CV. It carries what the home page no longer shows.
 const About = ({ profile, tagline, experiences, skillGroups, education }: AboutProps) => (
-  <div className="space-y-20 py-10">
+  <div className="notebook space-y-20 py-10">
     <Head>
       <title>À propos · {profile.displayName}</title>
       <meta name="description" content={tagline} />

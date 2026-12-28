@@ -135,6 +135,23 @@
   text-wrap: balance;
 }
 
+/* One continuous red margin rule down the page, as in a school notebook (research R6).
+   It sits on the edge of the 10rem margin column of <Margin> rows, from 1024 px up. */
+@utility notebook {
+  position: relative;
+  @media (width >= 64rem) {
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 10rem;
+      width: 2px;
+      background-color: var(--color-margin);
+    }
+  }
+}
+
 /* Notebook lines: only inside sketch frames and the fallback cover (research R1, R6). */
 @utility ruled {
   background-color: var(--color-paper);
@@ -161,14 +178,13 @@
   mask-position: center;
 }
 
-/* The only animation of the site (FR-019): the hero sketch draws itself once. */
-.hero-sketch path,
-.hero-sketch rect,
-.hero-sketch line,
-.hero-sketch circle {
+/* The only animation of the site (FR-019): the hero sketch draws itself once, step by
+   step from left to right (each <g> sets --step). */
+.hero-sketch path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: hero-draw 1.4s ease-out 0.2s forwards;
+  animation: hero-draw 0.6s ease-out forwards;
+  animation-delay: calc(0.2s + var(--step, 0) * 0.28s);
 }
 
 @keyframes hero-draw {
@@ -178,10 +194,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-sketch path,
-  .hero-sketch rect,
-  .hero-sketch line,
-  .hero-sketch circle {
+  .hero-sketch path {
     animation: none;
     stroke-dashoffset: 0;
   }

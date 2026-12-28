@@ -1,4 +1,5 @@
-import ProjectCard from "@/components/projects/ProjectCard";
+import Margin from "@/components/base/Margin";
+import { ProjectEntry, ProjectMargin } from "@/components/projects/ProjectCard";
 import ProjectFilters from "@/components/projects/ProjectFilters";
 import type { GetStaticProps } from "next";
 import { useRouter } from "next/router";
@@ -23,19 +24,21 @@ export const getStaticProps: GetStaticProps<ProjectsProps> = () => {
   return { props: { projects, options: getFilterOptions(projects) } };
 };
 
-const ProjectGrid = ({ projects, labs = false }: { projects: ProjectView[]; labs?: boolean }) => (
-  <ul
-    className={`grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:gap-x-8 ${labs ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
-  >
+// One ruled notebook line per project (spec 004): frame and period in the margin.
+const ProjectList = ({ projects, labs = false }: { projects: ProjectView[]; labs?: boolean }) => (
+  <ol>
     {projects.map((project) => (
-      <li key={project.id}>
-        {/* Labs stay compact: a challenge does not take the room of a main project. */}
-        <ProjectCard project={project} size={labs ? "small" : "card"} />
-      </li>
+      <Margin
+        key={project.id}
+        as="li"
+        margin={<ProjectMargin project={project} />}
+        className={`border-t border-rule ${labs ? "py-6" : "py-8"}`}
+      >
+        <ProjectEntry project={project} compact={labs} />
+      </Margin>
     ))}
-  </ul>
+  </ol>
 );
-
 const Index = ({ projects, options }: ProjectsProps) => {
   const router = useRouter();
   const known = useMemo(
@@ -59,51 +62,58 @@ const Index = ({ projects, options }: ProjectsProps) => {
   };
 
   return (
-    <div className="space-y-8 py-10">
-      <h1 className="max-w-[24ch] text-2xl font-extrabold tracking-tight text-balance md:text-3xl">
-        Quelques projets sur lesquels j&apos;ai travaillé.
-      </h1>
+    <div className="notebook space-y-10 py-10">
+      <Margin>
+        <div className="space-y-4">
+          <h1 className="max-w-[24ch] text-2xl font-extrabold tracking-tight text-balance md:text-3xl">
+            Quelques projets sur lesquels j&apos;ai travaillé.
+          </h1>
+          <p className="max-w-[70ch] text-lg text-pencil">
+            Voici les projets sur lesquels j&apos;ai travaillé en tant qu&apos;indépendant,
+            employé et membre d&apos;un collectif. Cette liste contient des projets concrets
+            (résolution d&apos;une problématique) mais aussi de petits projets fun et des
+            challenges.
+          </p>
+        </div>
+      </Margin>
 
-      <p className="max-w-[70ch] text-lg text-pencil">
-        Voici les projets sur lesquels j&apos;ai travaillé en tant qu&apos;indépendant,
-        employé et membre d&apos;un collectif. Cette liste contient des projets concrets
-        (résolution d&apos;une problématique) mais aussi de petits projets fun et des
-        challenges.
-      </p>
-
-      <ProjectFilters options={options} filter={filter} onChange={setFilter} />
-
-      <p aria-live="polite" className="text-sm text-pencil">
-        {filtered.length} {filtered.length > 1 ? "projets" : "projet"}
-      </p>
+      <Margin margin={<span aria-live="polite">{filtered.length} {filtered.length > 1 ? "projets" : "projet"}</span>}>
+        <ProjectFilters options={options} filter={filter} onChange={setFilter} />
+      </Margin>
 
       {filtered.length === 0 && (
-        <div className="space-y-3">
-          <p>Aucun projet ne correspond à ces filtres.</p>
-          <button
-            type="button"
-            onClick={() => setFilter({})}
-            className="min-h-11 rounded-md border border-ink px-3 font-medium text-ink underline-offset-4 hover:underline"
-          >
-            Réinitialiser les filtres
-          </button>
-        </div>
+        <Margin>
+          <div className="space-y-3">
+            <p>Aucun projet ne correspond à ces filtres.</p>
+            <button
+              type="button"
+              onClick={() => setFilter({})}
+              className="min-h-11 rounded-md border border-ink px-3 font-medium text-ink underline-offset-4 hover:underline"
+            >
+              Réinitialiser les filtres
+            </button>
+          </div>
+        </Margin>
       )}
 
       {main.length > 0 && (
         <section>
           <h2 className="sr-only">Projets principaux</h2>
-          <ProjectGrid projects={main} />
+          <ProjectList projects={main} />
         </section>
       )}
 
       {labs.length > 0 && (
         <section className="space-y-6 pt-6">
-          <h2 className="text-xl font-bold">Labs</h2>
-          <p className="text-pencil">
-            Petits projets et challenges pour explorer une technique ou une animation.
-          </p>
-          <ProjectGrid projects={labs} labs />
+          <Margin>
+            <div className="space-y-2">
+              <h2 className="text-xl font-bold">Labs</h2>
+              <p className="text-pencil">
+                Petits projets et challenges pour explorer une technique ou une animation.
+              </p>
+            </div>
+          </Margin>
+          <ProjectList projects={labs} labs />
         </section>
       )}
     </div>
