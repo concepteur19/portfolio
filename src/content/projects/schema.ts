@@ -13,14 +13,14 @@ export const projectContextValues = [
 
 export type ProjectContext = (typeof projectContextValues)[number];
 
-// White text on each colour reaches at least 4.5:1 (checked by contexts.test.ts).
-export const projectContexts: Record<ProjectContext, { label: string; color: string }> = {
-  "orange-cameroun": { label: "Orange Cameroun", color: "#9a3412" },
-  employer: { label: "Employeur", color: "#1e40af" },
-  client: { label: "Client", color: "#155e75" },
-  freelance: { label: "Freelance", color: "#5b21b6" },
-  personal: { label: "Personnel", color: "#166534" },
-  challenge: { label: "Challenge", color: "#9d174d" },
+// Colours live in the design tokens (src/styles/globals.css, spec 004 FR-012).
+export const projectContexts: Record<ProjectContext, { label: string }> = {
+  "orange-cameroun": { label: "Orange Cameroun" },
+  employer: { label: "Employeur" },
+  client: { label: "Client" },
+  freelance: { label: "Freelance" },
+  personal: { label: "Personnel" },
+  challenge: { label: "Challenge" },
 };
 
 export const linkTypes = [
@@ -113,6 +113,16 @@ export const projectSchema = z
       .optional(),
     coverIndex: z.number().int().min(0).optional(),
     logo: staticImage.optional(),
+    // Line sketch shown when there is no capture (spec 004). Displayed only once Zobel
+    // has validated it: approved: true (FR-025).
+    illustration: z
+      .strictObject({
+        image: staticImage,
+        alt: nonEmpty.max(200, "200 caractères au maximum"),
+        annotation: nonEmpty.max(60, "60 caractères au maximum").optional(),
+        approved: z.literal(true).optional(),
+      })
+      .optional(),
     caseStudy: z.strictObject(
       Object.fromEntries(caseStudySections.map((section) => [section, paragraphs.optional()])) as Record<
         (typeof caseStudySections)[number],

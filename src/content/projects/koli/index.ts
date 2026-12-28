@@ -1,4 +1,5 @@
 import type { ProjectInput } from "../schema";
+import sketch from "./sketch.svg";
 
 // Written from the code of both public repositories (their READMEs are framework templates).
 // Period from the commit history (2025-07 to 2025-09): à confirmer.
@@ -40,5 +41,10 @@ export default {
       "Frontend React avec TanStack Router et Query, état d'authentification avec Zustand, redirection vers WhatsApp pour finaliser l'échange.",
     ],
     results: "Un MVP fonctionnel de bout en bout : authentification, publication, recherche et demandes.",
+  },
+  // Proposed sketch (spec 004): shown once Zobel validates it with approved: true.
+  illustration: {
+    image: sketch,
+    alt: "Croquis : un trajet entre deux villes, un colis et un message pour contacter le voyageur",
   },
 } satisfies ProjectInput;

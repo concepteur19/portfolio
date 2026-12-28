@@ -1,6 +1,7 @@
 import Link from "next/link";
 import React from "react";
 import type { ProjectView } from "@/content/projects/load";
+import { contextClasses } from "./contextClasses";
 import ProjectCover from "./ProjectCover";
 import ProjectLinks from "./ProjectLinks";
 
@@ -14,60 +15,58 @@ export const visibilityNotes: Partial<Record<ProjectView["visibility"], string>>
 type ProjectCardProps = {
   project: ProjectView;
   sizes?: string;
+  size?: "card" | "small";
+  headingLevel?: "h2" | "h3";
 };
 
-// Title and cover lead to the project page; external links stay separate buttons (US2-2).
+// Visual first, then the title, the summary, the frame and period, a few technologies as
+// plain text, and the links grouped at the bottom (spec 004, FR-011). No shadow, no motion.
 const ProjectCard: React.FC<ProjectCardProps> = ({
   project,
   sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
+  size = "card",
+  headingLevel: Heading = "h3",
 }) => {
   const href = `/projects/${project.id}`;
-  const shown = project.technologies.slice(0, MAX_TECHNOLOGIES);
-  const hidden = project.technologies.length - shown.length;
+  const shown = project.technologies.slice(0, MAX_TECHNOLOGIES).map((technology) => technology.name);
+  const more = project.technologies.length - shown.length;
   const note = visibilityNotes[project.visibility];
 
   return (
-    <article className="flex flex-col gap-3">
+    <article className="group flex h-full flex-col gap-3">
       {/* Duplicate link for the pointer: kept out of the tab order and of screen readers. */}
       <Link href={href} tabIndex={-1} aria-hidden="true" className="block">
-        <ProjectCover cover={project.cover} color={project.contextColor} sizes={sizes} />
+        <ProjectCover cover={project.cover} title={project.title} sizes={sizes} size={size} />
       </Link>
 
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span
-          className="rounded-full px-2 py-0.5 font-barlowMedium text-white"
-          style={{ backgroundColor: project.contextColor }}
+      <Heading className="text-lg font-bold leading-snug">
+        <Link
+          href={href}
+          className="decoration-ink decoration-2 underline-offset-4 hover:text-ink hover:underline"
         >
-          {project.contextLabel}
-        </span>
-        <span className="text-gray-500 dark:text-gray-400">{project.periodLabel}</span>
-      </div>
-
-      <h3 className="text-lg font-barlowMedium">
-        <Link href={href} className="hover:text-primary-strong dark:hover:text-primary">
           {project.title}
         </Link>
-      </h3>
+      </Heading>
 
-      <p className="text-[15px] text-gray-600 dark:text-gray-300">{project.summary}</p>
+      <p className="text-pencil">{project.summary}</p>
 
-      <ul className="flex flex-wrap gap-1.5" aria-label="Technologies">
-        {shown.map((technology) => (
-          <li
-            key={technology.slug}
-            className="rounded-full border px-2 py-0.5 text-xs border-slate-200 dark:border-slate-700"
-          >
-            {technology.name}
-          </li>
-        ))}
-        {hidden > 0 && (
-          <li className="px-1 py-0.5 text-xs text-gray-500 dark:text-gray-400">+{hidden}</li>
-        )}
-      </ul>
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+        <span className={`rounded px-1.5 py-0.5 font-medium ${contextClasses[project.context]}`}>
+          {project.contextLabel}
+        </span>
+        <span className="text-pencil">{project.periodLabel}</span>
+      </p>
 
-      {note && <p className="text-sm italic text-gray-500 dark:text-gray-400">{note}</p>}
+      <p className="text-sm text-pencil">
+        <span className="sr-only">Technologies : </span>
+        {shown.join(", ")}
+        {more > 0 && `, +${more}`}
+      </p>
 
-      <ProjectLinks links={project.links} title={project.title} />
+      <div className="mt-auto space-y-2 pt-1">
+        {note && <p className="text-sm italic text-pencil">{note}</p>}
+        <ProjectLinks links={project.links} title={project.title} />
+      </div>
     </article>
   );
 };

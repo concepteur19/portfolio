@@ -1,4 +1,5 @@
 import type { ProjectInput } from "../schema";
+import sketch from "./sketch.svg";
 
 // Confidential (constitution, principle VII): product-level description only, no link,
 // no figure, no internal tooling. Captures need approved: true and Zobel's validation.
@@ -58,4 +59,9 @@ export default {
   ],
   confidential: true,
   featured: { order: 3 },
+  // Proposed sketch (spec 004): shown once Zobel validates it with approved: true.
+  illustration: {
+    image: sketch,
+    alt: "Croquis : un téléphone qui affiche une grille de mini apps, l'une s'ouvre en plein écran",
+  },
 } satisfies ProjectInput;

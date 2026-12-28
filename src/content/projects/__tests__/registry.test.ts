@@ -70,6 +70,16 @@ describe("project registry", () => {
     },
   );
 
+  // Spec 004, FR-007: every featured project shows a capture or a sketch Zobel validated.
+  // TODO(004): it.fails only while the proposed sketches await validation (T019); switch
+  // back to it() once they carry approved: true. Never merge it.fails.
+  it.fails("gives every featured project a capture or an approved illustration", () => {
+    const missing = getFeaturedProjects()
+      .filter((project) => !project.hasVisual)
+      .map((project) => project.id);
+    expect(missing, "projets mis en avant sans visuel validé").toEqual([]);
+  });
+
   it("keeps hidden projects out of the list and features at most 4", () => {
     expect(getProjects().some((project) => project.id === "food-animation")).toBe(false);
     expect(getFeaturedProjects().length).toBeLessThanOrEqual(4);

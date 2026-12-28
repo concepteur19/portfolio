@@ -1,30 +1,57 @@
 import Image from "next/image";
 import React from "react";
+import Annotation from "@/components/base/Annotation";
 import type { ProjectCover as Cover } from "@/content/projects/load";
 
 type ProjectCoverProps = {
   cover: Cover;
-  color: string;
+  /** Project title, written on the placeholder. */
+  title: string;
   sizes: string;
   preload?: boolean;
   fit?: "cover" | "contain";
+  /** "small" for Labs entries, which must not take the room of a featured project. */
+  size?: "card" | "small";
   className?: string;
 };
 
-// Image cover, or a fallback built on the context colour: the project logo, else its initials.
+// Main visual of a project (spec 004, FR-006): capture, line sketch shown as a mask over
+// the ink colour (research R3), logo, or the project title on ruled paper.
 const ProjectCover: React.FC<ProjectCoverProps> = ({
   cover,
-  color,
+  title,
   sizes,
   preload = false,
   fit = "cover",
+  size = "card",
   className = "",
 }) => {
+  const frame = `relative overflow-hidden rounded-md border border-rule ${
+    size === "small" ? "aspect-[16/9]" : "aspect-[4/3]"
+  }`;
+
+  if (cover.kind === "illustration") {
+    return (
+      <figure className={`space-y-2 ${className}`}>
+        <div className={`${frame} ruled p-5`}>
+          <div
+            role="img"
+            aria-label={cover.alt}
+            className="sketch h-full w-full"
+            style={{ "--sketch": `url(${cover.image.src})` } as React.CSSProperties}
+          />
+        </div>
+        {cover.annotation && (
+          <figcaption>
+            <Annotation>{cover.annotation}</Annotation>
+          </figcaption>
+        )}
+      </figure>
+    );
+  }
+
   return (
-    <div
-      className={`relative aspect-[16/10] overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 ${className}`}
-      style={cover.kind === "image" ? undefined : { backgroundColor: color }}
-    >
+    <div className={`${frame} ${cover.kind === "image" ? "" : "ruled"} ${className}`}>
       {cover.kind === "image" && (
         <Image
           src={cover.image}
@@ -38,18 +65,16 @@ const ProjectCover: React.FC<ProjectCoverProps> = ({
       )}
       {cover.kind === "logo" && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white p-3">
-            <Image src={cover.logo} alt="" width={56} height={56} className="h-14 w-14 object-contain" />
-          </span>
+          <Image src={cover.logo} alt="" width={64} height={64} className="h-16 w-16 object-contain" />
         </div>
       )}
-      {cover.kind === "initials" && (
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 flex items-center justify-center font-barlowBold text-5xl text-white"
-        >
-          {cover.initials}
-        </span>
+      {cover.kind === "placeholder" && (
+        // The title is already the card heading: the placeholder is decorative.
+        <div aria-hidden="true" className="absolute inset-0 flex items-end p-5">
+          <span className="border-l-2 border-margin pl-3 text-lg font-bold leading-snug text-pencil">
+            {title}
+          </span>
+        </div>
       )}
     </div>
   );
