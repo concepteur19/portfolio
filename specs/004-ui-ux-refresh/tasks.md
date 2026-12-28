@@ -210,7 +210,8 @@ description: "Task list for 004-ui-ux-refresh"
 - [X] T038 [US4] Apply the type scale everywhere (FR-017): `h1` `clamp(36px, …, 60px)` with a slightly tighter letter-spacing, `h2` 28 to 36 px, `h3` 21 px, body 17 px, small 14 px ; reading blocks limited to `max-w-[70ch]`. No other font size in the components.
 - [X] T039 [US4] Check the motion rules (FR-019): grep for `transition`, `animate-`, `translate` and `@keyframes` in `src`; only the hero sketch keyframes and colour/underline transitions remain. Remove `hover:translate-y-[-3px]` and similar.
   - Note : seule animation restante : `hero-draw`. Avec `prefers-reduced-motion: reduce`, `document.getAnimations()` est vide et le tracé est complet.
-- [ ] T040 [US4] Check both themes in headless Chrome screenshots (light and dark, 1440 × 900 and 360 × 640) on the four pages: sketches readable, chips readable, focus outline visible in ink, no flash of the wrong theme. Send the screenshots to Zobel with the sketches.
+- [X] T040 [US4] Check both themes in headless Chrome screenshots (light and dark, 1440 × 900 and 360 × 640) on the four pages: sketches readable, chips readable, focus outline visible in ink, no flash of the wrong theme. Send the screenshots to Zobel with the sketches.
+  - Note (2026-12-28) : clair et sombre à 1440 × 900 et 360 × 640 sur `/`, `/projects`, `/projects/kibreeze`, `/projects/maxit`, `/about` : croquis lisibles, pastilles contrastées, aucun texte sous 4,5:1 (3:1 pour le grand texte) d'après un relevé des couleurs calculées, aucun débordement. Correction : voile derrière le menu mobile (`backdrop:`), qui se détachait mal en sombre ; le clic sur le voile ferme toujours le menu.
 
 **Checkpoint**: identité complète, cohérente dans les deux thèmes.
 

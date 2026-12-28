@@ -104,7 +104,7 @@ function Navbar({ src }: { src: StaticImageData }) {
         <div
           id={MENU_ID}
           {...popover}
-          className="inset-x-4 bottom-auto top-16 m-0 h-auto w-auto rounded-md border border-rule bg-paper p-4 text-graphite sm:hidden"
+          className="inset-x-4 bottom-auto top-16 m-0 h-auto w-auto rounded-md border border-rule bg-paper p-4 text-graphite backdrop:bg-[rgb(10_14_20/0.55)] sm:hidden"
         >
           <ul className="flex flex-col gap-1">{renderLinks(hideMenu)}</ul>
         </div>
