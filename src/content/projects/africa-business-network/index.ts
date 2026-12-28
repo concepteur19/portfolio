@@ -17,5 +17,4 @@ export default {
     { image: cover, alt: "Page d'accueil de la marketplace Africa Business Network", format: "desktop" },
   ],
   logo,
-  featured: { order: 2 },
 } satisfies ProjectInput;
