@@ -132,7 +132,14 @@ export const projectSchema = z
     subprojects: z
       .array(z.strictObject({ name: nonEmpty.max(80), summary: nonEmpty.max(160) }))
       .optional(),
-    featured: z.strictObject({ order: z.number().int().min(1) }).optional(),
+    featured: z
+      .strictObject({
+        order: z.number().int().min(1),
+        // Handwritten note in the margin of the home page (spec 004, FR-020): a fact,
+        // at most one across all projects.
+        note: nonEmpty.max(60, "60 caractères au maximum").optional(),
+      })
+      .optional(),
     hidden: z.boolean().optional(),
     confidential: z.boolean().optional(),
   })

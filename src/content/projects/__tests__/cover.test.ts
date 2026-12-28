@@ -57,6 +57,26 @@ describe("main visual priority", () => {
   });
 });
 
+describe("featured note", () => {
+  const entry = (id: string, note?: string) => ({
+    file: `${id}/index.ts`,
+    data: { ...base, id, featured: { order: id === "a" ? 1 : 2, note } },
+  });
+
+  it("is exposed on the view", () => {
+    expect(validateProjects([entry("a", "livré seul")])[0].featuredNote).toBe("livré seul");
+  });
+
+  it("is limited to 60 characters and to one project", () => {
+    expect(() => validateProjects([entry("a", "a".repeat(61))])).toThrow(
+      "› featured.note : 60 caractères au maximum",
+    );
+    expect(() => validateProjects([entry("a", "un"), entry("b", "deux")])).toThrow(
+      "src/content/projects/b/index.ts › featured.note : une seule annotation de mise en avant",
+    );
+  });
+});
+
 describe("illustration errors name the fiche and the field", () => {
   it("rejects an empty alt", () => {
     expect(() => view({ illustration: { ...approved, alt: " " } })).toThrow(

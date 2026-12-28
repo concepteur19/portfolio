@@ -25,7 +25,7 @@ export default {
     "Cloudflare Pages",
   ],
   links: [{ type: "demo", url: "https://tks-web-1h2.pages.dev" }],
-  featured: { order: 1 },
+  featured: { order: 1, note: "conçu et livré seul, du besoin à la prod" },
   caseStudy: {
     context:
       "Breezy Groupe propose des séjours à Kribi : expériences, hébergements, formules et location de véhicules. Les demandes arrivaient surtout par messages, sans vue d'ensemble du séjour souhaité.",

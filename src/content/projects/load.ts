@@ -54,6 +54,7 @@ export type ProjectView = {
   caseStudy: CaseStudyView;
   subprojects: { name: string; summary: string }[];
   featuredOrder?: number;
+  featuredNote?: string;
   hidden: boolean;
   visibility: "public" | "confidential" | "not-public";
 };
@@ -131,6 +132,7 @@ function toView(project: Project): ProjectView {
     }),
     subprojects: project.subprojects ?? [],
     featuredOrder: project.featured?.order,
+    featuredNote: project.featured?.note,
     hidden: project.hidden ?? false,
     visibility,
   };
@@ -158,6 +160,12 @@ export function validateProjects(entries: { file: string; data: unknown }[]): Pr
       }
       orders.set(project.featured.order, file);
     }
+  }
+  const notes = projects.filter(({ project }) => project.featured?.note);
+  if (notes.length > 1) {
+    throw new Error(
+      `Contenu invalide dans src/content/projects/${notes[1].file} › featured.note : une seule annotation de mise en avant (déjà sur ${notes[0].file})`,
+    );
   }
   if (orders.size > 4) {
     throw new Error(

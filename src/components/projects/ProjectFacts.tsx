@@ -11,7 +11,7 @@ const ProjectFacts: React.FC<{ project: ProjectView }> = ({ project }) => {
   return (
     <aside
       aria-labelledby="project-facts"
-      className="space-y-5 rounded-md border border-rule p-5 lg:sticky lg:top-6"
+      className="space-y-5 rounded-md border border-rule p-5 xl:sticky xl:top-6"
     >
       <h2 id="project-facts" className="text-lg font-bold">
         En bref

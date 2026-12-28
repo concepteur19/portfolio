@@ -7,15 +7,17 @@ type ProjectLinksProps = {
   title: string;
 };
 
-// External links of a project; an archived link stays visible but is not clickable (FR-009).
+// External links of a project as ink text links on one line (spec 004): lighter than
+// boxed buttons, so three links fit a card. An archived link stays visible but is not
+// clickable (spec 002, FR-009).
 const ProjectLinks: React.FC<ProjectLinksProps> = ({ links, title }) => {
   if (links.length === 0) return null;
   return (
-    <ul className="flex flex-wrap gap-2">
+    <ul className="flex flex-wrap gap-x-5">
       {links.map((link) => (
         <li key={link.url}>
           {link.archived ? (
-            <span className="inline-flex min-h-11 items-center rounded-md border border-dashed border-rule px-3 text-sm text-pencil">
+            <span className="inline-flex min-h-11 items-center text-sm text-pencil">
               Démo hors ligne
             </span>
           ) : (
@@ -23,8 +25,8 @@ const ProjectLinks: React.FC<ProjectLinksProps> = ({ links, title }) => {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${link.label} de ${title}`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-ink px-3 text-sm font-medium text-ink hover:underline underline-offset-4"
+              aria-label={`${link.label} de ${title} (nouvel onglet)`}
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-ink underline decoration-rule decoration-2 underline-offset-4 hover:decoration-ink"
             >
               {link.label}
               <BiLinkExternal size={14} aria-hidden="true" />

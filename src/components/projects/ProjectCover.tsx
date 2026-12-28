@@ -12,6 +12,8 @@ type ProjectCoverProps = {
   fit?: "cover" | "contain";
   /** "small" for Labs entries, which must not take the room of a featured project. */
   size?: "card" | "small";
+  /** Hide the sketch annotation where another one already sits on screen (FR-020). */
+  showAnnotation?: boolean;
   className?: string;
 };
 
@@ -24,6 +26,7 @@ const ProjectCover: React.FC<ProjectCoverProps> = ({
   preload = false,
   fit = "cover",
   size = "card",
+  showAnnotation = true,
   className = "",
 }) => {
   const frame = `relative overflow-hidden rounded-md border border-rule ${
@@ -41,7 +44,7 @@ const ProjectCover: React.FC<ProjectCoverProps> = ({
             style={{ "--sketch": `url(${cover.image.src})` } as React.CSSProperties}
           />
         </div>
-        {cover.annotation && (
+        {showAnnotation && cover.annotation && (
           <figcaption>
             <Annotation>{cover.annotation}</Annotation>
           </figcaption>
