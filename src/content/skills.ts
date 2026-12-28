@@ -5,6 +5,7 @@ export const skillGroups = [
     id: "backend",
     label: "Développement backend",
     items: ["C#", "ASP.NET Core", "PHP", "Laravel", "API REST", "architecture microservices"],
+    everyday: ["C#", "ASP.NET Core", "Laravel"],
   },
   {
     id: "frontend",
@@ -20,11 +21,13 @@ export const skillGroups = [
       "Angular",
       "Taro (mini programs)",
     ],
+    everyday: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Taro (mini programs)"],
   },
   {
     id: "data",
     label: "Bases de données",
     items: ["SQL", "MySQL", "MongoDB", "Redis", "Merise et UML"],
+    everyday: ["MySQL"],
   },
   {
     id: "devops",
@@ -40,6 +43,7 @@ export const skillGroups = [
       "Grafana",
       "Linux",
     ],
+    everyday: ["Git", "Docker", "OpenShift"],
   },
   {
     id: "quality",
