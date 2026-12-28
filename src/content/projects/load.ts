@@ -237,25 +237,3 @@ export function getFilterOptions(projects: ProjectView[]): FilterOptions {
     ),
   };
 }
-
-export type IllustrationProposal = {
-  id: string;
-  title: string;
-  image: ImageData;
-  alt: string;
-  annotation?: string;
-  approved: boolean;
-};
-
-// Validation board only (spec 004, T019): every declared sketch, approved or not.
-export function getAllIllustrations(): IllustrationProposal[] {
-  return jsonSafe(
-    projectEntries.flatMap(({ data }) => {
-      const result = projectSchema.safeParse(data);
-      const project = result.success ? result.data : undefined;
-      if (!project?.illustration) return [];
-      const { image, alt, annotation, approved } = project.illustration;
-      return [{ id: project.id, title: project.title, image: image as ImageData, alt, annotation, approved: approved === true }];
-    }),
-  );
-}

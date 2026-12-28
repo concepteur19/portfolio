@@ -29,9 +29,10 @@ export default {
     learnings:
       "Intégrer des paiements fiables grâce aux webhooks, et concevoir une sécurité adaptée à des transactions financières.",
   },
-  // Proposed sketch (spec 004): shown once Zobel validates it with approved: true.
+  // Sketch validated by Zobel on 2026-12-28 (spec 004, FR-025).
   illustration: {
     image: sketch,
     alt: "Croquis : la page d'un projet avec sa barre de financement, une carte de paiement et deux textes traduits l'un vers l'autre",
+    approved: true,
   },
 } satisfies ProjectInput;

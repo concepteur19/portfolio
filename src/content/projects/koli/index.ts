@@ -42,9 +42,10 @@ export default {
     ],
     results: "Un MVP fonctionnel de bout en bout : authentification, publication, recherche et demandes.",
   },
-  // Proposed sketch (spec 004): shown once Zobel validates it with approved: true.
+  // Sketch validated by Zobel on 2026-12-28 (spec 004, FR-025).
   illustration: {
     image: sketch,
     alt: "Croquis : un trajet entre deux villes, un colis et un message pour contacter le voyageur",
+    approved: true,
   },
 } satisfies ProjectInput;

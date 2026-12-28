@@ -59,9 +59,10 @@ export default {
   ],
   confidential: true,
   featured: { order: 3 },
-  // Proposed sketch (spec 004): shown once Zobel validates it with approved: true.
+  // Sketch validated by Zobel on 2026-12-28 (spec 004, FR-025).
   illustration: {
     image: sketch,
     alt: "Croquis : un téléphone qui affiche une grille de mini apps, l'une s'ouvre en plein écran",
+    approved: true,
   },
 } satisfies ProjectInput;

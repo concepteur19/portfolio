@@ -43,10 +43,11 @@ export default {
     learnings:
       "Porter seul un projet client de bout en bout : cadrer le besoin, arbitrer le périmètre et garder une chaîne qualité stricte jusqu'à la livraison.",
   },
-  // Proposed sketch (spec 004): shown once Zobel validates it with approved: true.
+  // Sketch validated by Zobel on 2026-12-28 (spec 004, FR-025).
   illustration: {
     image: sketch,
     alt: "Croquis : une liste de séjours, un panier, puis le panier envoyé dans une conversation WhatsApp",
     annotation: "le panier part sur WhatsApp",
+    approved: true,
   },
 } satisfies ProjectInput;

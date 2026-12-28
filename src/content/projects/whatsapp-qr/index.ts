@@ -11,9 +11,10 @@ export default {
   period: { start: "2026-07" },
   role: "Conception et développement",
   technologies: ["Next.js", "Tailwind CSS", "Docker", "nginx", "Kubernetes"],
-  // Proposed sketch (spec 004): shown once Zobel validates it with approved: true.
+  // Sketch validated by Zobel on 2026-12-28 (spec 004, FR-025).
   illustration: {
     image: sketch,
     alt: "Croquis : une liste d'invités, un QR code, puis un message WhatsApp",
+    approved: true,
   },
 } satisfies ProjectInput;

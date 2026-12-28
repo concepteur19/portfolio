@@ -101,7 +101,7 @@ description: "Task list for 004-ui-ux-refresh"
 ### Tests for User Story 2
 
 - [X] T013 [P] [US2] Add to `src/content/projects/__tests__/registry.test.ts` the test « chaque projet mis en avant a une capture ou une illustration validée » (FR-007, research R4): for every project returned by `getFeaturedProjects()`, `hasVisual` is `true`, otherwise fail with the project id. This test is **expected to fail** until Zobel validates the sketches of Kibreeze, Connecteur360 and MaxIt (T019); mark it with `it.fails` only on the working branch if needed, never in the merged PR.
-  - Note : en `it.fails` tant que les croquis attendent la validation de Zobel ; repasser en `it()` dès que Kibreeze, Connecteur360 et MaxIt sont `approved`.
+  - Note : repassé en `it()` le 2026-12-28 après la validation des croquis ; retirer `approved` du croquis de MaxIt fait échouer le test avec `projets mis en avant sans visuel validé: expected [ 'maxit' ]`.
 
 ### Implementation for User Story 2
 
@@ -118,8 +118,8 @@ description: "Task list for 004-ui-ux-refresh"
   - `src/content/projects/connecteur360/sketch.svg` : a directory of profiles with a payment card and a translation arrow between two text blocks ; alt describing it ;
   - `src/content/projects/maxit/sketch.svg` : a **generic** phone with a mini app grid (no logo, no offer, no figure, no real screen element, FR-009) ; alt « Croquis : un téléphone qui affiche une grille de mini apps » ;
   - add `illustration: { image: sketch, alt, annotation? }` to each `index.ts` ; `npm test` (T009) passes.
-- [ ] T019 [US2] Build a validation board for Zobel: `src/pages/planche.tsx` lists every declared illustration (approved or not) with its alt and annotation, in both themes side by side, through a dedicated loader function `getAllIllustrations()` in `src/content/projects/load.ts`. `getStaticProps` returns `{ notFound: true }` when `process.env.VERCEL_ENV === "production"`, and the page sets `<meta name="robots" content="noindex">`. Then **stop and ask Zobel** to validate, request a change or refuse each sketch; add `approved: true` only to the ones he validates. The page is deleted in T044.
-  - Note (2026-12-28) : planche `/planche` construite (7 croquis, deux thèmes, `noindex`, 404 en production). En attente de la validation de Zobel.
+- [X] T019 [US2] Build a validation board for Zobel: `src/pages/planche.tsx` lists every declared illustration (approved or not) with its alt and annotation, in both themes side by side, through a dedicated loader function `getAllIllustrations()` in `src/content/projects/load.ts`. `getStaticProps` returns `{ notFound: true }` when `process.env.VERCEL_ENV === "production"`, and the page sets `<meta name="robots" content="noindex">`. Then **stop and ask Zobel** to validate, request a change or refuse each sketch; add `approved: true` only to the ones he validates. The page is deleted in T044.
+  - Note (2026-12-28) : planche `/planche` construite (7 croquis, deux thèmes, `noindex`, 404 en production). Zobel a validé les 7 croquis le 2026-12-28 (« les croquis sont ok, valide-les tous ») : `approved: true` sur Kibreeze, Connecteur360, MaxIt, Koli, QR Code WhatsApp, Passeport de mariage et Kahak Residency.
 - [X] T020 [US2] Update the Labs list in `src/pages/projects/index.tsx` (or the component that renders challenges) to use `ProjectCover size="small"` so challenges with a placeholder stay compact.
 
 **Checkpoint**: aucune initiale sur le site ; trois croquis proposés sur la planche ; T013 passe dès que Zobel a validé les trois croquis.
@@ -227,7 +227,8 @@ description: "Task list for 004-ui-ux-refresh"
   - `src/content/projects/click-school/sketch.svg` (only if Zobel prefers a sketch to the current logo) ;
   with an `alt` for each, then add them to the validation board (T019).
   - Note : Click School garde son logo (pas de croquis proposé) ; à dessiner seulement si Zobel le souhaite.
-- [ ] T042 Ask Zobel to validate each remaining sketch and its annotation; add `approved: true` only to the validated ones; refused sketches are deleted with their `illustration` field.
+- [X] T042 Ask Zobel to validate each remaining sketch and its annotation; add `approved: true` only to the validated ones; refused sketches are deleted with their `illustration` field.
+  - Note : les 7 croquis validés d'un bloc, annotation de Kibreeze (« le panier part sur WhatsApp ») comprise, telle que montrée sur la planche.
 
 ---
 
@@ -235,9 +236,10 @@ description: "Task list for 004-ui-ux-refresh"
 
 - [X] T043 Run the `web-design-guidelines` skill on `src/components/**` and `src/pages/**` (picks up T051 of spec 002) and fix the findings.
   - Note : règles appliquées : lien d'évitement « Aller au contenu », `theme-color` des deux thèmes, `overscroll-behavior: contain` dans la galerie, `touch-action: manipulation`, `select` aux couleurs explicites. Écartées : Title Case et deuxième personne (site en français, à la première personne).
-- [ ] T044 Delete the validation board `src/pages/planche.tsx` and `getAllIllustrations()` once every sketch has been decided (they must not be merged).
+- [X] T044 Delete the validation board `src/pages/planche.tsx` and `getAllIllustrations()` once every sketch has been decided (they must not be merged).
+  - Note : `src/pages/planche.tsx` et `getAllIllustrations()` supprimés après la validation ; `/planche` renvoie 404.
 - [X] T045 Run the build guards of [quickstart.md](quickstart.md) section 2 (empty `alt`, `<text>` in a sketch, `approved` removed from a featured sketch, 13 everyday skills): each fails with the expected message; revert each change. Record the messages in this task's note.
-  - Note : vide `alt` → `Contenu invalide dans src/content/projects/kibreeze/index.ts › illustration.alt : valeur vide` ; 13 compétences → `Contenu invalide dans src/content/skills.ts › everyday : 13 compétences du quotidien, entre 6 et 12 attendues` ; `<text>` dans `maxit/sketch.svg` → `maxit/sketch.svg contient /<text\b/i`. Le cas « approved retiré d'un projet mis en avant » se vérifie après la validation (T013). Fichiers restaurés.
+  - Note : vide `alt` → `Contenu invalide dans src/content/projects/kibreeze/index.ts › illustration.alt : valeur vide` ; 13 compétences → `Contenu invalide dans src/content/skills.ts › everyday : 13 compétences du quotidien, entre 6 et 12 attendues` ; `<text>` dans `maxit/sketch.svg` → `maxit/sketch.svg contient /<text\b/i`. Après la validation, retirer `approved` de MaxIt fait échouer le test de T013 en nommant `maxit`. Fichiers restaurés.
 - [X] T046 Run `npm run lint && npx tsc --noEmit && npm test && npm run build`; check the built HTML: one `<h1>` per page, no nested links, no « — » in displayed text, no initials cover, no confidential term (`grep -iwFf` with the local terms file on `.next/server/pages`).
   - Note : lint, tsc, 115 tests (+1 `it.fails`), build sans avertissement ; 20 pages HTML : un `h1` chacune, aucun lien imbriqué, aucun tiret long, aucun `initials`, 0 terme confidentiel.
 - [ ] T047 Run the manual journeys 1 to 10 of [quickstart.md](quickstart.md) section 3 on the Vercel preview, including the 10-second test with 5 people (SC-001) and the home height at 1440 × 900 (≤ 2 250 px, SC-003).

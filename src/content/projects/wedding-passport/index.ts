@@ -12,9 +12,10 @@ export default {
   period: { start: "2026-10" },
   role: "Conception et développement fullstack",
   technologies: ["React", "Vite", "Tailwind CSS", "Supabase", "Cloudflare Workers"],
-  // Proposed sketch (spec 004): shown once Zobel validates it with approved: true.
+  // Sketch validated by Zobel on 2026-12-28 (spec 004, FR-025).
   illustration: {
     image: sketch,
     alt: "Croquis : un livret en forme de passeport, un billet avec un QR code et un téléphone qui valide l'entrée",
+    approved: true,
   },
 } satisfies ProjectInput;
