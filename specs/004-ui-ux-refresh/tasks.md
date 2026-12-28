@@ -204,7 +204,8 @@ description: "Task list for 004-ui-ux-refresh"
 
 **Independent Test**: accueil en clair et en sombre ; contrastes, une seule animation, aucune avec mouvement réduit ; aucun saut de mise en page au chargement des polices.
 
-- [ ] T036 [US4] Place the annotations (FR-020, at most one per screen): one in the margin column of the featured projects section on the home page (for example « choisis par moi », decorative), and the `annotation` of each approved illustration under its sketch. Propose their texts to Zobel with the sketches (FR-025).
+- [X] T036 [US4] Place the annotations (FR-020, at most one per screen): one in the margin column of the featured projects section on the home page (for example « choisis par moi », decorative), and the `annotation` of each approved illustration under its sketch. Propose their texts to Zobel with the sketches (FR-025).
+  - Note : annotation retenue après la revue (T055) : « conçu et livré seul, du besoin à la prod » (`featured.note` de Kibreeze), plus « le panier part sur WhatsApp » sur la page du projet. Validées par Zobel le 2026-12-28.
 - [X] T037 [US4] Remove every leftover of the old palette: `grep -rnE "slate-|gray-|primary|#fd7fa4|#be185d|bg-white|text-white" src` returns nothing except justified cases (text on an ink button uses `text-paper`). Replace with tokens in all components and pages, including `src/components/base/Button.tsx`, `Input.tsx`, `Title.tsx`, `ProjectFilters.tsx`, `ProjectLinks.tsx`, `Gallery.tsx`, `CaseStudy.tsx`.
 - [X] T038 [US4] Apply the type scale everywhere (FR-017): `h1` `clamp(36px, …, 60px)` with a slightly tighter letter-spacing, `h2` 28 to 36 px, `h3` 21 px, body 17 px, small 14 px ; reading blocks limited to `max-w-[70ch]`. No other font size in the components.
 - [X] T039 [US4] Check the motion rules (FR-019): grep for `transition`, `animate-`, `translate` and `@keyframes` in `src`; only the hero sketch keyframes and colour/underline transitions remain. Remove `hover:translate-y-[-3px]` and similar.
@@ -245,6 +246,7 @@ description: "Task list for 004-ui-ux-refresh"
 - [ ] T047 Run the manual journeys 1 to 10 of [quickstart.md](quickstart.md) section 3 on the Vercel preview, including the 10-second test with 5 people (SC-001) and the home height at 1440 × 900 (≤ 2 250 px, SC-003).
 - [ ] T048 Run Lighthouse mobile on `/`, `/projects`, `/projects/kibreeze`, `/about` of the Vercel preview (SC-006: 4 categories ≥ 90, LCP < 2,5 s, CLS < 0,1) and paste the scores in the PR.
 - [ ] T049 Ask Zobel to validate the pitch, the everyday skills and the annotations (research R8, spec Assumptions), then update the 004 row of `specs/README.md` to « Implémentée » after the merge.
+  - Note : accroche, compétences du quotidien et annotations validées par Zobel le 2026-12-28 (« les textes sont ok, valide-les aussi »). Reste la mise à jour de `specs/README.md` après la fusion.
 
 ---
 
