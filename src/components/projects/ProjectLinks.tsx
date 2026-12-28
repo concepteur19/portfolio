@@ -15,7 +15,7 @@ const ProjectLinks: React.FC<ProjectLinksProps> = ({ links, title }) => {
       {links.map((link) => (
         <li key={link.url}>
           {link.archived ? (
-            <span className="inline-flex items-center rounded-full border border-dashed px-3 py-1 text-sm border-slate-300 text-gray-500 dark:border-slate-600 dark:text-gray-400">
+            <span className="inline-flex min-h-11 items-center rounded-md border border-dashed border-rule px-3 text-sm text-pencil">
               Démo hors ligne
             </span>
           ) : (
@@ -24,7 +24,7 @@ const ProjectLinks: React.FC<ProjectLinksProps> = ({ links, title }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${link.label} de ${title}`}
-              className="inline-flex items-center gap-1 rounded-full border px-3 py-1 text-sm font-barlowMedium border-slate-300 hover:border-primary-strong hover:text-primary-strong dark:border-slate-600 dark:hover:border-primary dark:hover:text-primary"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-ink px-3 text-sm font-medium text-ink hover:underline underline-offset-4"
             >
               {link.label}
               <BiLinkExternal size={14} aria-hidden="true" />

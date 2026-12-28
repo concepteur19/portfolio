@@ -2,39 +2,132 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+  "Carnet d'ingénieur" tokens (spec 004, research R1): cool paper, ballpoint-blue ink,
+  red margin rule. Light values here, dark values under .dark below.
+  Contrasts are checked by src/styles/__tests__/tokens.test.ts.
+*/
 @theme {
-  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
-  --background-image-gradient-conic: conic-gradient(
-    from 180deg at 50% 50%,
-    var(--tw-gradient-stops)
-  );
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
-  --font-barlow: BarlowRegular, regular;
-  --font-barlowItalic: BarlowItalic, regular;
-  --font-barlowMedium: BarlowMedium, medium;
-  --font-barlowLight: BarlowLight, light;
-  --font-barlowBold: BarlowBold, bold;
+  --color-paper: #F7F8FA;
+  --color-graphite: #1E2430;
+  --color-pencil: #566070;
+  --color-ink: #1F3F99;
+  --color-rule: #CBD5EC;
+  --color-margin: #C8463D;
 
-  --color-primary: #fd7fa4;
-  /* Accent text on light backgrounds: #fd7fa4 only reaches 2.4:1 on white. */
-  --color-primary-strong: #be185d;
+  --color-context-orange-cameroun-bg: #FBE9DF;
+  --color-context-orange-cameroun-fg: #8A3A12;
+  --color-context-employer-bg: #E3EAF8;
+  --color-context-employer-fg: #24448F;
+  --color-context-client-bg: #DDF0F1;
+  --color-context-client-fg: #1D5E66;
+  --color-context-freelance-bg: #ECE6F7;
+  --color-context-freelance-fg: #563C8F;
+  --color-context-personal-bg: #E2F1E6;
+  --color-context-personal-fg: #2A6440;
+  --color-context-challenge-bg: #F6E4EC;
+  --color-context-challenge-fg: #8A2F59;
+
+  /* Type scale (research R2): 14, 17, 21, 28, 36, 48, 60 px. */
+  --text-*: initial;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.3125rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2.25rem;
+  --text-2xl--line-height: 1.15;
+  --text-3xl: 3rem;
+  --text-3xl--line-height: 1.1;
+  --text-4xl: 3.75rem;
+  --text-4xl--line-height: 1.05;
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+/* Arial resized to the metrics of Atkinson Hyperlegible Next (read from its woff2 with
+   fontTools, same formula as next/font), so the text does not move when the font
+   arrives (FR-018). */
+@font-face {
+  font-family: "Atkinson Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 99.94%;
+  ascent-override: 98.45%;
+  descent-override: 31.62%;
+  line-gap-override: 0%;
+}
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
+/* next/font sets --font-atkinson and --font-kalam on the app wrapper (_app.tsx). */
+@theme inline {
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-kalam), cursive;
+}
+
+.dark {
+  --color-paper: #141B26;
+  --color-graphite: #E7EAF0;
+  --color-pencil: #A2ABBA;
+  --color-ink: #A9BDFF;
+  --color-rule: #2B3A52;
+  --color-margin: #E27D72;
+
+  --color-context-orange-cameroun-bg: #3A2418;
+  --color-context-orange-cameroun-fg: #F2B596;
+  --color-context-employer-bg: #1C2840;
+  --color-context-employer-fg: #AFC3F2;
+  --color-context-client-bg: #15302F;
+  --color-context-client-fg: #99D3D8;
+  --color-context-freelance-bg: #271F3A;
+  --color-context-freelance-fg: #C7B6EE;
+  --color-context-personal-bg: #18301F;
+  --color-context-personal-fg: #A6D8B4;
+  --color-context-challenge-bg: #36202A;
+  --color-context-challenge-fg: #EDB0CB;
+}
+
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--color-rule);
+  }
+
+  html {
+    color-scheme: light;
+    background-color: var(--color-paper);
+    color: var(--color-graphite);
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
+
+  a,
+  button,
+  select,
+  summary {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-rule);
   }
 }
 
@@ -42,80 +135,54 @@
   text-wrap: balance;
 }
 
-@layer utilities {
-  :root {
-    --foreground-rgb: 0, 0, 0;
-    --background-start-rgb: 214, 219, 220;
-    --background-end-rgb: 255, 255, 255;
+/* Notebook lines: only inside sketch frames and the fallback cover (research R1, R6). */
+@utility ruled {
+  background-color: var(--color-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    var(--color-rule) 27px,
+    var(--color-rule) 28px
+  );
+}
+
+/* A project sketch is a path-only SVG used as a mask over the ink colour (research R3),
+   so the same file reads in both themes. The URL comes from the --sketch property. */
+@utility sketch {
+  background-color: var(--color-ink);
+  -webkit-mask-image: var(--sketch);
+  mask-image: var(--sketch);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* The only animation of the site (FR-019): the hero sketch draws itself once. */
+.hero-sketch path,
+.hero-sketch rect,
+.hero-sketch line,
+.hero-sketch circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hero-draw 1.4s ease-out 0.2s forwards;
+}
+
+@keyframes hero-draw {
+  to {
+    stroke-dashoffset: 0;
   }
+}
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --foreground-rgb: 255, 255, 255;
-      --background-start-rgb: 0, 0, 0;
-      --background-end-rgb: 0, 0, 0;
-    }
+@media (prefers-reduced-motion: reduce) {
+  .hero-sketch path,
+  .hero-sketch rect,
+  .hero-sketch line,
+  .hero-sketch circle {
+    animation: none;
+    stroke-dashoffset: 0;
   }
-
-  body {
-    /* color: rgb(var(--foreground-rgb)); */
-    /* background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb)); */
-  }
-}
-
-
-@font-face {
-  font-family: 'BarlowRegular';
-  src: url('../assets/fonts/Barlow-Regular.ttf');
-  font-weight: 400;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'BarlowItalic';
-  src: url('../assets/fonts/Barlow-Italic.ttf');
-  font-weight: 400;
-  font-style: italic;
-}
-
-@font-face {
-  font-family: 'BarlowMedium';
-  src: url('../assets/fonts/Barlow-Medium.ttf');
-  font-weight: 500;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'BarlowBold';
-  src: url('../assets/fonts/Barlow-Bold.ttf');
-  font-weight: 700;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'BarlowLight';
-  src: url('../assets/fonts/Barlow-Light.ttf');
-  font-weight: 300;
-  font-style: normal;
-}
-
-html {
-  color-scheme: light;
-}
-
-html.dark {
-  color-scheme: dark;
-}
-
-.active {
-  color: var(--color-primary-strong);
-}
-
-.dark .active {
-  color: var(--color-primary);
 }
