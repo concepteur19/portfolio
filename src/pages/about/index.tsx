@@ -50,7 +50,7 @@ export const getStaticProps: GetStaticProps<AboutProps> = () => {
 const About = ({ profile, tagline, experiences, skillGroups, education }: AboutProps) => (
   <div className="notebook space-y-20 py-10">
     <Head>
-      <title>À propos · {profile.displayName}</title>
+      <title>{`À propos · ${profile.displayName}`}</title>
       <meta name="description" content={tagline} />
     </Head>
 
