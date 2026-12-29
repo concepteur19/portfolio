@@ -28,6 +28,8 @@ export const profileSchema = z.strictObject({
   title: nonEmpty,
   specialties: z.array(nonEmpty).min(1).max(4),
   tagline: nonEmpty,
+  // Hero sentence: what Zobel builds (spec 004, FR-001).
+  pitch: nonEmpty.max(140, "140 caractères au maximum"),
   bio: z.array(nonEmpty).min(1),
   currentRoleId: nonEmpty,
   location: nonEmpty,
@@ -94,14 +96,30 @@ export const educationSchema = z
     }
   });
 
-export const skillGroupSchema = z.strictObject({
-  id: nonEmpty,
-  label: nonEmpty,
-  items: z
-    .array(nonEmpty)
-    .min(1)
-    .refine((items) => new Set(items).size === items.length, "compétence en double"),
-});
+export const skillGroupSchema = z
+  .strictObject({
+    id: nonEmpty,
+    label: nonEmpty,
+    items: z
+      .array(nonEmpty)
+      .min(1)
+      .refine((items) => new Set(items).size === items.length, "compétence en double"),
+    // Skills used every day, shown on the home page (spec 004, FR-004).
+    everyday: z.array(nonEmpty).optional(),
+  })
+  .superRefine((group, ctx) => {
+    group.everyday?.forEach((skill, index) => {
+      if (!group.items.includes(skill)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["everyday", index],
+          message: `« ${skill} » absent de items`,
+        });
+      }
+    });
+  });
+
+export const EVERYDAY_SKILLS = { min: 6, max: 12 } as const;
 
 export const navItemSchema = z.strictObject({
   href: z.string().regex(/^\/[\w/-]*$/, "chemin interne attendu"),

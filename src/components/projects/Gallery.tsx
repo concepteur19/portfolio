@@ -47,7 +47,7 @@ const Gallery: React.FC<GalleryProps> = ({ images, title }) => {
 
   return (
     <section className="space-y-4">
-      <h2 className="font-barlowBold text-2xl">Captures</h2>
+      <h2 className="text-xl font-bold">Captures</h2>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {images.map((image, index) => (
           <li key={image.image.src}>
@@ -58,7 +58,7 @@ const Gallery: React.FC<GalleryProps> = ({ images, title }) => {
               }}
               onClick={() => open(index)}
               aria-label={`Agrandir : ${image.alt}`}
-              className="relative block aspect-[4/3] w-full overflow-hidden rounded-lg border bg-slate-100 border-slate-200 dark:bg-slate-800 dark:border-slate-700"
+              className="relative block aspect-[4/3] w-full overflow-hidden rounded-md border border-rule bg-paper"
             >
               <Image
                 src={image.image}
@@ -80,16 +80,16 @@ const Gallery: React.FC<GalleryProps> = ({ images, title }) => {
         onClick={(event) => {
           if (event.target === dialogRef.current) close();
         }}
-        className="m-auto w-[min(100vw-2rem,64rem)] max-w-none rounded-lg p-0 bg-white text-slate-900 dark:bg-slate-900 dark:text-white backdrop:bg-black/75"
+        className="m-auto w-[min(100vw-2rem,64rem)] max-w-none overscroll-contain rounded-md border border-rule bg-paper p-0 text-graphite backdrop:bg-[rgb(10_14_20/0.75)]"
       >
-        <div className="flex items-center justify-between gap-2 border-b p-3 border-slate-200 dark:border-slate-700">
-          <p className="text-sm text-gray-600 dark:text-gray-300" aria-live="polite">
+        <div className="flex items-center justify-between gap-2 border-b border-rule p-3">
+          <p className="text-sm text-pencil" aria-live="polite">
             {current + 1} / {images.length}
           </p>
           <button
             type="button"
             onClick={close}
-            className="rounded-full p-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md hover:text-ink"
           >
             <BsXLg aria-hidden="true" />
             <span className="sr-only">Fermer</span>
@@ -98,7 +98,7 @@ const Gallery: React.FC<GalleryProps> = ({ images, title }) => {
 
         <figure className="space-y-3 p-3">
           <div
-            className="max-h-[75vh] overflow-auto touch-pan-y"
+            className="max-h-[75vh] overflow-auto overscroll-contain touch-pan-y"
             onPointerDown={(event) => {
               pointerStart.current = event.clientX;
             }}
@@ -113,25 +113,25 @@ const Gallery: React.FC<GalleryProps> = ({ images, title }) => {
             />
           </div>
           {shown.caption && (
-            <figcaption className="text-center text-sm text-gray-600 dark:text-gray-300">
+            <figcaption className="text-center text-sm text-pencil">
               {shown.caption}
             </figcaption>
           )}
         </figure>
 
         {several && (
-          <div className="flex justify-between gap-2 border-t p-3 border-slate-200 dark:border-slate-700">
+          <div className="flex justify-between gap-2 border-t border-rule p-3">
             <button
               type="button"
               onClick={previous}
-              className="inline-flex items-center gap-1 rounded-full border px-3 py-1 font-barlowMedium border-slate-300 dark:border-slate-600"
+              className="inline-flex min-h-11 items-center gap-1 rounded-md border border-ink px-3 font-medium text-ink"
             >
               <BsChevronLeft aria-hidden="true" /> Précédent
             </button>
             <button
               type="button"
               onClick={next}
-              className="inline-flex items-center gap-1 rounded-full border px-3 py-1 font-barlowMedium border-slate-300 dark:border-slate-600"
+              className="inline-flex min-h-11 items-center gap-1 rounded-md border border-ink px-3 font-medium text-ink"
             >
               Suivant <BsChevronRight aria-hidden="true" />
             </button>

@@ -17,6 +17,7 @@ import {
   type NavItem,
   type Profile,
   type SkillGroup,
+  EVERYDAY_SKILLS,
 } from "./schema";
 import { navItems } from "./site";
 import { skillGroups } from "./skills";
@@ -69,6 +70,13 @@ export function validateContent(raw: RawContent): Content {
   assertUniqueIds("experience.ts", content.experiences);
   assertUniqueIds("education.ts", content.education);
   assertUniqueIds("skills.ts", content.skillGroups);
+
+  const everyday = content.skillGroups.flatMap((group) => group.everyday ?? []);
+  if (everyday.length < EVERYDAY_SKILLS.min || everyday.length > EVERYDAY_SKILLS.max) {
+    throw new Error(
+      `Contenu invalide dans src/content/skills.ts › everyday : ${everyday.length} compétences du quotidien, entre ${EVERYDAY_SKILLS.min} et ${EVERYDAY_SKILLS.max} attendues`,
+    );
+  }
 
   const currentRole = content.experiences.find(
     (entry) => entry.id === content.profile.currentRoleId,
@@ -124,6 +132,10 @@ export function getEducation(): Education[] {
 
 export function getSkillGroups(): SkillGroup[] {
   return jsonSafe(content().skillGroups);
+}
+
+export function getEverydaySkills(): string[] {
+  return content().skillGroups.flatMap((group) => group.everyday ?? []);
 }
 
 export function getNavItems(): NavItem[] {

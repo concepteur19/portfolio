@@ -1,4 +1,5 @@
 import type { ProjectInput } from "../schema";
+import sketch from "./sketch.svg";
 
 export default {
   id: "connecteur360",
@@ -27,5 +28,11 @@ export default {
     results: "Une plateforme en ligne pour les deux marchés.",
     learnings:
       "Intégrer des paiements fiables grâce aux webhooks, et concevoir une sécurité adaptée à des transactions financières.",
+  },
+  // Sketch validated by Zobel on 2026-12-28 (spec 004, FR-025).
+  illustration: {
+    image: sketch,
+    alt: "Croquis : la page d'un projet avec sa barre de financement, une carte de paiement et deux textes traduits l'un vers l'autre",
+    approved: true,
   },
 } satisfies ProjectInput;

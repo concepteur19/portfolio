@@ -1,4 +1,5 @@
 import type { ProjectInput } from "../schema";
+import sketch from "./sketch.svg";
 
 // Captures are added when Zobel provides them.
 export default {
@@ -24,7 +25,7 @@ export default {
     "Cloudflare Pages",
   ],
   links: [{ type: "demo", url: "https://tks-web-1h2.pages.dev" }],
-  featured: { order: 1 },
+  featured: { order: 1, note: "conçu et livré seul, du besoin à la prod" },
   caseStudy: {
     context:
       "Breezy Groupe propose des séjours à Kribi : expériences, hébergements, formules et location de véhicules. Les demandes arrivaient surtout par messages, sans vue d'ensemble du séjour souhaité.",
@@ -41,5 +42,12 @@ export default {
       "Un site en ligne qui regroupe toute l'offre et envoie au client un itinéraire complet, prêt à chiffrer.",
     learnings:
       "Porter seul un projet client de bout en bout : cadrer le besoin, arbitrer le périmètre et garder une chaîne qualité stricte jusqu'à la livraison.",
+  },
+  // Sketch validated by Zobel on 2026-12-28 (spec 004, FR-025).
+  illustration: {
+    image: sketch,
+    alt: "Croquis : une liste de séjours, un panier, puis le panier envoyé dans une conversation WhatsApp",
+    annotation: "le panier part sur WhatsApp",
+    approved: true,
   },
 } satisfies ProjectInput;

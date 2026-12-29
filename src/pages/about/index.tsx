@@ -1,42 +1,132 @@
-import Title from "@/components/base/Title";
-import SocialIcon from "@/components/base/SocialIcon";
+import Head from "next/head";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 import type { GetStaticProps } from "next";
-import profileImg from "@/assets/images/pro.jpeg";
-import Link from "next/link";
-import { getProfile, type Profile } from "@/content";
+import { BsDownload } from "react-icons/bs";
+import Margin from "@/components/base/Margin";
+import SocialIcon from "@/components/base/SocialIcon";
+import { buttonClasses } from "@/components/base/buttonClasses";
+import Experience from "@/components/sections/Experience";
+import portrait from "@/assets/images/pro.jpg";
+import {
+  fillExperience,
+  getEducation,
+  getExperienceSummary,
+  getExperiences,
+  getProfile,
+  getSkillGroups,
+  type Education,
+  type Experience as Entry,
+  type Profile,
+  type SkillGroup,
+} from "@/content";
 
-type AboutProps = { profile: Profile };
+type AboutProps = {
+  profile: Profile;
+  tagline: string;
+  experiences: { main: Entry[]; early: Entry[] };
+  skillGroups: SkillGroup[];
+  education: Education[];
+};
 
-export const getStaticProps: GetStaticProps<AboutProps> = () => ({
-  props: { profile: getProfile() },
-});
+export const getStaticProps: GetStaticProps<AboutProps> = () => {
+  const profile = getProfile();
+  return {
+    props: {
+      profile,
+      tagline: fillExperience(profile.tagline, getExperienceSummary(new Date()).label),
+      experiences: getExperiences(),
+      skillGroups: getSkillGroups(),
+      education: getEducation(),
+    },
+    // Regenerated daily on Vercel so the experience duration stays current.
+    revalidate: 86400,
+  };
+};
 
-const Index = ({ profile }: AboutProps) => {
-  return (
-    <div className="flex items-start pt-10 gap-8 max-lg:flex-col">
-      <div className="space-y-8">
-        <Title
-          as="h1"
-          title="À propos"
-          className="text-5xl md:text-6xl sm:w-[90%] md:w-[85%]"
+// About page of spec 004 (FR-022): presentation, detailed career, every skill by domain,
+// education, then contact and CV. It carries what the home page no longer shows.
+const About = ({ profile, tagline, experiences, skillGroups, education }: AboutProps) => (
+  <div className="notebook space-y-20 py-10">
+    <Head>
+      <title>À propos · {profile.displayName}</title>
+      <meta name="description" content={tagline} />
+    </Head>
+
+    <Margin as="section" margin={profile.location} aria-labelledby="about-title">
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]">
+        <div className="max-w-[70ch] space-y-5">
+          <h1 id="about-title" className="text-2xl font-extrabold tracking-tight md:text-3xl">
+            À propos
+          </h1>
+          <p className="text-lg font-medium">{tagline}</p>
+          {profile.bio.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <Image
+          src={portrait}
+          alt={`Portrait de ${profile.displayName}`}
+          sizes="(min-width: 1024px) 256px, 192px"
+          className="w-48 rounded-md border border-rule lg:w-64"
         />
-        {profile.bio.map((paragraph) => (
-          <p key={paragraph} className="font-barlowItalic text-lg w-[90%] md:w-[85%]">
-            {paragraph}
-          </p>
+      </div>
+    </Margin>
+
+    <section aria-labelledby="experience-title" className="space-y-8">
+      <Margin>
+        <h2 id="experience-title" className="text-xl font-bold">
+          Expériences
+        </h2>
+      </Margin>
+      <Experience experiences={experiences} />
+    </section>
+
+    <section aria-labelledby="skills-title" className="space-y-8">
+      <Margin>
+        <h2 id="skills-title" className="text-xl font-bold">
+          Compétences
+        </h2>
+      </Margin>
+      <div className="space-y-5">
+        {skillGroups.map((group) => (
+          <Margin key={group.id} margin={group.label}>
+            <p className="max-w-[70ch]">
+              <span className="sr-only">{group.label} : </span>
+              {group.items.join(", ")}
+            </p>
+          </Margin>
         ))}
       </div>
+    </section>
 
-      <div className="flex flex-col justify-between space-y-8">
-        <Image
-          src={profileImg}
-          alt={`Portrait de ${profile.displayName}`}
-          sizes="(min-width: 1024px) 384px, 0px"
-          className="hidden lg:block rounded-lg rotate-3 bg-[#fffdfd] dark:bg-slate-800"
-        />
-        <ul className="flex flex-col justify-center space-y-5">
+    <section aria-labelledby="education-title" className="space-y-8">
+      <Margin>
+        <h2 id="education-title" className="text-xl font-bold">
+          Formation
+        </h2>
+      </Margin>
+      <ul className="space-y-5">
+        {education.map((entry) => (
+          <Margin
+            key={entry.id}
+            as="li"
+            margin={entry.startYear ? `${entry.startYear} - ${entry.endYear}` : String(entry.endYear)}
+          >
+            <p className="font-bold">{entry.degree}</p>
+            <p className="text-pencil">{entry.school}</p>
+          </Margin>
+        ))}
+      </ul>
+    </section>
+
+    <Margin as="section" aria-labelledby="contact-title">
+      <div className="space-y-5">
+        <h2 id="contact-title" className="text-xl font-bold">
+          Me contacter
+        </h2>
+        <ul className="space-y-1">
           {profile.socials.map((social) => {
             const isMail = social.network === "email";
             return (
@@ -46,7 +136,7 @@ const Index = ({ profile }: AboutProps) => {
                   aria-label={social.label}
                   target={isMail ? undefined : "_blank"}
                   rel={isMail ? undefined : "noopener noreferrer"}
-                  className="flex space-x-2 items-center hover:text-primary-strong dark:hover:text-primary"
+                  className="inline-flex min-h-11 items-center gap-3 underline-offset-4 hover:text-ink hover:underline"
                 >
                   <SocialIcon network={social.network} />
                   <span>{social.handle}</span>
@@ -55,9 +145,12 @@ const Index = ({ profile }: AboutProps) => {
             );
           })}
         </ul>
+        <a href={profile.cv.path} download={profile.cv.downloadName} className={buttonClasses.secondary}>
+          <BsDownload aria-hidden="true" /> Télécharger mon CV
+        </a>
       </div>
-    </div>
-  );
-};
+    </Margin>
+  </div>
+);
 
-export default Index;
+export default About;

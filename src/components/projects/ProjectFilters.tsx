@@ -9,7 +9,7 @@ type ProjectFiltersProps = {
 };
 
 const selectClass =
-  "w-full rounded-lg border px-3 py-2 bg-white border-slate-300 dark:bg-slate-800 dark:border-slate-600";
+  "min-h-11 w-full rounded-md border border-pencil bg-paper px-3 text-graphite";
 
 const ProjectFilters: React.FC<ProjectFiltersProps> = ({ options, filter, onChange }) => {
   const update = (key: keyof ProjectFilter, value: string) => {
@@ -26,7 +26,7 @@ const ProjectFilters: React.FC<ProjectFiltersProps> = ({ options, filter, onChan
       aria-label="Filtrer les projets"
     >
       <label className="flex flex-col gap-1 sm:w-56">
-        <span className="font-barlowMedium">Cadre</span>
+        <span className="text-sm font-medium text-pencil">Cadre</span>
         <select
           className={selectClass}
           value={filter.cadre ?? ""}
@@ -42,7 +42,7 @@ const ProjectFilters: React.FC<ProjectFiltersProps> = ({ options, filter, onChan
       </label>
 
       <label className="flex flex-col gap-1 sm:w-56">
-        <span className="font-barlowMedium">Technologie</span>
+        <span className="text-sm font-medium text-pencil">Technologie</span>
         <select
           className={selectClass}
           value={filter.tech ?? ""}
@@ -61,7 +61,7 @@ const ProjectFilters: React.FC<ProjectFiltersProps> = ({ options, filter, onChan
         <button
           type="button"
           onClick={() => onChange({})}
-          className="rounded-lg border px-3 py-2 font-barlowMedium border-slate-300 hover:border-primary-strong hover:text-primary-strong dark:border-slate-600 dark:hover:border-primary dark:hover:text-primary"
+          className="min-h-11 rounded-md border border-ink px-3 font-medium text-ink underline-offset-4 hover:underline"
         >
           Réinitialiser les filtres
         </button>

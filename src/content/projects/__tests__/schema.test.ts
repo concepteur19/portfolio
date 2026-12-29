@@ -50,9 +50,9 @@ describe("project views (US1 cases)", () => {
     expect(view.cover).toEqual({ kind: "logo", logo });
   });
 
-  it("falls back to initials and marks the project not public", () => {
+  it("falls back to the placeholder and marks the project not public", () => {
     const [view] = validateProjects([entry("nothing", { title: "Passeport de mariage" })]);
-    expect(view.cover).toEqual({ kind: "initials", initials: "PD" });
+    expect(view.cover).toEqual({ kind: "placeholder" });
     expect(view.visibility).toBe("not-public");
   });
 

@@ -3,15 +3,16 @@ import path from "node:path";
 import type { GetStaticProps } from "next";
 import Home, { type HomeProps } from "@/components/sections/Home";
 import {
-  fillExperience,
   getCurrentRole,
-  getEducation,
+  getEverydaySkills,
   getExperienceSummary,
   getExperiences,
   getProfile,
-  getSkillGroups,
 } from "@/content";
 import { getFeaturedProjects } from "@/content/projects/load";
+
+// Short career on the home page: at most 4 lines (spec 004, FR-003).
+const CAREER_LINES = 4;
 
 export const getStaticProps: GetStaticProps<HomeProps> = () => {
   const profile = getProfile();
@@ -21,17 +22,15 @@ export const getStaticProps: GetStaticProps<HomeProps> = () => {
     throw new Error(`CV introuvable : public${profile.cv.path}`);
   }
 
-  const summary = getExperienceSummary(new Date());
+  const { displayName, title, pitch, location, cv } = profile;
 
   return {
     props: {
-      profile,
-      tagline: fillExperience(profile.tagline, summary.label),
+      profile: { displayName, title, pitch, location, cv },
       currentRole: getCurrentRole(),
-      experiences: getExperiences(),
-      education: getEducation(),
-      skillGroups: getSkillGroups(),
-      experienceLabel: summary.label,
+      career: getExperiences().main.slice(0, CAREER_LINES),
+      experienceLabel: getExperienceSummary(new Date()).label,
+      everydaySkills: getEverydaySkills(),
       featuredProjects: getFeaturedProjects(),
     },
     // Regenerated daily on Vercel so the experience duration stays current.

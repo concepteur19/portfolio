@@ -23,10 +23,15 @@ export type ImageData = {
   blurHeight?: number;
 };
 
+export type { ProjectContext };
+
+// Main visual, in the order of spec 004 FR-006: capture, approved illustration, logo,
+// then a sober placeholder (the title on ruled paper). Initials are gone.
 export type ProjectCover =
   | { kind: "image"; image: ImageData; alt: string }
+  | { kind: "illustration"; image: ImageData; alt: string; annotation?: string }
   | { kind: "logo"; logo: ImageData }
-  | { kind: "initials"; initials: string };
+  | { kind: "placeholder" };
 
 export type CaseStudyView = { section: (typeof caseStudySections)[number]; paragraphs: string[] }[];
 
@@ -36,7 +41,6 @@ export type ProjectView = {
   summary: string;
   context: ProjectContext;
   contextLabel: string;
-  contextColor: string;
   organization?: string;
   period: { start: string; end?: string };
   periodLabel: string;
@@ -45,9 +49,12 @@ export type ProjectView = {
   links: { type: LinkType; url: string; label: string; archived: boolean }[];
   images: { image: ImageData; alt: string; caption?: string; format: "desktop" | "mobile" | "other" }[];
   cover: ProjectCover;
+  /** true when the cover is a capture or an approved illustration (FR-008). */
+  hasVisual: boolean;
   caseStudy: CaseStudyView;
   subprojects: { name: string; summary: string }[];
   featuredOrder?: number;
+  featuredNote?: string;
   hidden: boolean;
   visibility: "public" | "confidential" | "not-public";
 };
@@ -62,13 +69,6 @@ function jsonSafe<T>(value: T): T {
   return JSON.parse(JSON.stringify(value));
 }
 
-function initialsOf(title: string): string {
-  const words = title.split(/[\s-]+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
-  const letters =
-    words.length >= 2 ? words[0][0] + words[1][0] : (words[0] ?? "?").slice(0, 2);
-  return letters.toUpperCase();
-}
-
 function toView(project: Project): ProjectView {
   const images = (project.images ?? [])
     .map((image, index) => ({ ...image, index }))
@@ -77,9 +77,17 @@ function toView(project: Project): ProjectView {
   const coverImage =
     images.find((image) => image.index === project.coverIndex) ?? images[0];
   let cover: ProjectCover;
+  const illustration = project.illustration?.approved ? project.illustration : undefined;
   if (coverImage) cover = { kind: "image", image: coverImage.image as ImageData, alt: coverImage.alt };
+  else if (illustration)
+    cover = {
+      kind: "illustration",
+      image: illustration.image as ImageData,
+      alt: illustration.alt,
+      annotation: illustration.annotation,
+    };
   else if (project.logo) cover = { kind: "logo", logo: project.logo as ImageData };
-  else cover = { kind: "initials", initials: initialsOf(project.title) };
+  else cover = { kind: "placeholder" };
 
   const links = (project.links ?? [])
     .filter((link) => link.archived !== "hide")
@@ -100,7 +108,6 @@ function toView(project: Project): ProjectView {
     summary: project.summary,
     context: project.context,
     contextLabel: projectContexts[project.context].label,
-    contextColor: projectContexts[project.context].color,
     organization: project.organization,
     period: project.period,
     periodLabel: formatPeriod(project.period.start, project.period.end),
@@ -117,6 +124,7 @@ function toView(project: Project): ProjectView {
       format,
     })),
     cover,
+    hasVisual: cover.kind === "image" || cover.kind === "illustration",
     caseStudy: caseStudySections.flatMap((section) => {
       const value = project.caseStudy?.[section];
       if (!value) return [];
@@ -124,6 +132,7 @@ function toView(project: Project): ProjectView {
     }),
     subprojects: project.subprojects ?? [],
     featuredOrder: project.featured?.order,
+    featuredNote: project.featured?.note,
     hidden: project.hidden ?? false,
     visibility,
   };
@@ -151,6 +160,12 @@ export function validateProjects(entries: { file: string; data: unknown }[]): Pr
       }
       orders.set(project.featured.order, file);
     }
+  }
+  const notes = projects.filter(({ project }) => project.featured?.note);
+  if (notes.length > 1) {
+    throw new Error(
+      `Contenu invalide dans src/content/projects/${notes[1].file} › featured.note : une seule annotation de mise en avant (déjà sur ${notes[0].file})`,
+    );
   }
   if (orders.size > 4) {
     throw new Error(

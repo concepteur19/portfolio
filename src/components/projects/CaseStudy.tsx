@@ -14,18 +14,18 @@ const titles: Record<CaseStudyView[number]["section"], string> = {
 const CaseStudy: React.FC<{ sections: CaseStudyView }> = ({ sections }) => {
   if (sections.length === 0) return null;
   return (
-    <div className="space-y-8 md:w-3/4">
+    <div className="max-w-[70ch] space-y-8">
       {sections.map(({ section, paragraphs }) => (
         <section key={section} className="space-y-3">
-          <h2 className="font-barlowBold text-2xl">{titles[section]}</h2>
+          <h2 className="text-xl font-bold">{titles[section]}</h2>
           {paragraphs.length > 1 ? (
-            <ul className="list-disc space-y-2 pl-5 text-[15px]">
+            <ul className="list-disc space-y-2 pl-5">
               {paragraphs.map((paragraph) => (
                 <li key={paragraph}>{paragraph}</li>
               ))}
             </ul>
           ) : (
-            <p className="text-[15px]">{paragraphs[0]}</p>
+            <p>{paragraphs[0]}</p>
           )}
         </section>
       ))}

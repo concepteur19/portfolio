@@ -8,6 +8,9 @@ export default function Document() {
     <Html lang="fr">
       <Head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Browser chrome matches the paper of each theme (spec 004 tokens). */}
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8FA" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141B26" />
       </Head>
       <body>
         <Main />

@@ -37,6 +37,38 @@ describe("content", () => {
     ).toThrow(/profile\.ts/);
   });
 
+  it("limits the hero pitch to 140 characters (spec 004)", () => {
+    expect(() => validateContent({ ...raw, profile: { ...profile, pitch: "" } })).toThrow(
+      "Contenu invalide dans src/content/profile.ts › pitch : valeur vide",
+    );
+    expect(() =>
+      validateContent({ ...raw, profile: { ...profile, pitch: "a".repeat(141) } }),
+    ).toThrow("› pitch : 140 caractères au maximum");
+  });
+
+  it("requires everyday skills to come from the same group", () => {
+    const groups = structuredClone(skillGroups) as { everyday?: string[] }[];
+    groups[2].everyday = ["Cobol"];
+    expect(() => validateContent({ ...raw, skillGroups: groups })).toThrow(
+      "src/content/skills.ts › [2].everyday[0] : « Cobol » absent de items",
+    );
+  });
+
+  it("keeps between 6 and 12 everyday skills", () => {
+    const tooMany = structuredClone(skillGroups) as { items: string[]; everyday?: string[] }[];
+    tooMany[1].everyday = tooMany[1].items;
+    tooMany[3].everyday = tooMany[3].items;
+    expect(() => validateContent({ ...raw, skillGroups: tooMany })).toThrow(
+      /src\/content\/skills\.ts › everyday : \d+ compétences du quotidien, entre 6 et 12 attendues/,
+    );
+    const none = skillGroups.map(({ everyday: _, ...group }) => group);
+    expect(() => validateContent({ ...raw, skillGroups: none })).toThrow(/entre 6 et 12/);
+  });
+
+  it("writes the pitch without a long dash", () => {
+    expect(profile.pitch).not.toContain("—");
+  });
+
   it("sorts experiences: ongoing first, then by start date, most recent first", () => {
     const { main, early } = getExperiences();
     expect(main.map((entry) => entry.id)).toEqual([
