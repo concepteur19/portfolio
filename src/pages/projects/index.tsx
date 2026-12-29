@@ -2,6 +2,7 @@ import Margin from "@/components/base/Margin";
 import { ProjectEntry, ProjectMargin } from "@/components/projects/ProjectCard";
 import ProjectFilters from "@/components/projects/ProjectFilters";
 import type { GetStaticProps } from "next";
+import Head from "next/head";
 import { useRouter } from "next/router";
 import React, { useMemo } from "react";
 import {
@@ -10,6 +11,7 @@ import {
   splitLabs,
   type ProjectFilter,
 } from "@/content/filters";
+import { getProfile } from "@/content";
 import {
   getFilterOptions,
   getProjects,
@@ -17,11 +19,17 @@ import {
   type ProjectView,
 } from "@/content/projects/load";
 
-type ProjectsProps = { projects: ProjectView[]; options: FilterOptions };
+type ProjectsProps = { projects: ProjectView[]; options: FilterOptions; displayName: string };
 
 export const getStaticProps: GetStaticProps<ProjectsProps> = () => {
   const projects = getProjects();
-  return { props: { projects, options: getFilterOptions(projects) } };
+  return {
+    props: {
+      projects,
+      options: getFilterOptions(projects),
+      displayName: getProfile().displayName,
+    },
+  };
 };
 
 // One ruled notebook line per project (spec 004): frame and period in the margin.
@@ -39,7 +47,7 @@ const ProjectList = ({ projects, labs = false }: { projects: ProjectView[]; labs
     ))}
   </ol>
 );
-const Index = ({ projects, options }: ProjectsProps) => {
+const Index = ({ projects, options, displayName }: ProjectsProps) => {
   const router = useRouter();
   const known = useMemo(
     () => ({
@@ -63,6 +71,9 @@ const Index = ({ projects, options }: ProjectsProps) => {
 
   return (
     <div className="notebook space-y-10 py-10">
+      <Head>
+        <title>{`Projets · ${displayName}`}</title>
+      </Head>
       <Margin>
         <div className="space-y-4">
           <h1 className="max-w-[24ch] text-2xl font-extrabold tracking-tight text-balance md:text-3xl">

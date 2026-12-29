@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { GetStaticProps } from "next";
+import Head from "next/head";
 import Home, { type HomeProps } from "@/components/sections/Home";
 import {
   getCurrentRole,
@@ -39,5 +40,13 @@ export const getStaticProps: GetStaticProps<HomeProps> = () => {
 };
 
 export default function Index(props: HomeProps) {
-  return <Home {...props} />;
+  const { displayName, title } = props.profile;
+  return (
+    <>
+      <Head>
+        <title>{`${displayName} · ${title}`}</title>
+      </Head>
+      <Home {...props} />
+    </>
+  );
 }
