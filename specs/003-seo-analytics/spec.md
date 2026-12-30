@@ -124,7 +124,7 @@ Après avoir envoyé des candidatures, Zobel ouvre un tableau de bord. Il voit l
 
 **Données structurées**
 
-- **FR-011**: L'accueil et la page À propos MUST décrire Zobel comme une personne : nom complet (Nguening Tchomgui Zobel Ulrich), nom d'usage (Zobel Nguening), poste, ville et pays, portrait, adresse du site et profils publics. Le téléphone, l'adresse précise et tout document d'identité MUST en être absents.
+- **FR-011**: L'accueil et la page À propos MUST décrire Zobel comme une personne : nom complet tel qu'il figure dans le profil (Zobel Ulrich Nguening Tchomgui), nom d'usage (Zobel Nguening), poste, ville et pays, portrait, adresse du site et profils publics. Le téléphone, l'adresse précise et tout document d'identité MUST en être absents.
 - **FR-012**: Chaque page projet MUST décrire le projet : nom, résumé, période, technologies et Zobel comme auteur ; l'image et les liens n'y figurent que si la page les publie.
 - **FR-013**: Les données structurées MUST être tirées du contenu et passer un validateur public sans erreur.
 
