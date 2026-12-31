@@ -6,7 +6,7 @@ export default {
   id: "subscribe",
   title: "Subscribe",
   summary:
-    "Application web pour suivre ses abonnements (Netflix, Spotify, Deezer…) et leurs échéances.",
+    "Application web pour suivre ses abonnements (Netflix, Spotify, Deezer…) et voir venir les prochains prélèvements.",
   context: "personal",
   period: { start: "2024-01", end: "2024-06" },
   role: "Conception et développement fullstack",

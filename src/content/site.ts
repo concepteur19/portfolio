@@ -19,7 +19,7 @@ export const site: SiteInput = {
     projects: {
       title: "Projets",
       description:
-        "Mini apps, plateformes web et challenges front-end de Zobel Nguening, avec le contexte, le rôle tenu et les technologies de chaque projet.",
+        "Plateformes web, offres Orange, projets personnels et challenges front-end de Zobel Nguening, avec le contexte et le rôle tenu sur chaque projet.",
     },
     about: {
       title: "À propos",

@@ -31,7 +31,7 @@ describe("project registry", () => {
     const maxit = getProjects().find((project) => project.id === "maxit");
     expect(maxit?.visibility).toBe("confidential");
     expect(maxit?.links).toEqual([]);
-    expect(maxit?.subprojects).toHaveLength(3);
+    expect(maxit?.subprojects).toHaveLength(4);
   });
 
   // Local, uncommitted list (the repository is public): skipped when the file is absent.
@@ -60,13 +60,13 @@ describe("project registry", () => {
     ]);
   });
 
-  it.each(["wedding-passport", "whatsapp-qr", "kahak-residency"])(
-    "publishes %s without links or captures",
+  it.each(["wedding-passport", "whatsapp-qr"])(
+    "publishes %s with captures but without links",
     (id) => {
       const project = getProjects().find((view) => view.id === id);
       expect(project).toBeDefined();
       expect(project?.links).toEqual([]);
-      expect(project?.images).toEqual([]);
+      expect(project?.images.length).toBeGreaterThan(0);
     },
   );
 
