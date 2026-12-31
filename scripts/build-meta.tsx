@@ -30,7 +30,8 @@ function visualOf(spec: ShareImageSpec): ShareImageVisual {
   if (!spec.visualFile) return { kind: "none" };
   if (spec.visual === "sketch") return { kind: "sketch", svg: inkSketch(readFileSync(spec.visualFile, "utf8")) };
   const bytes = readFileSync(spec.visualFile);
-  return { kind: "capture", dataUrl: `data:image/png;base64,${bytes.toString("base64")}` };
+  const mime = /\.jpe?g$/i.test(spec.visualFile) ? "image/jpeg" : "image/png";
+  return { kind: "capture", dataUrl: `data:${mime};base64,${bytes.toString("base64")}` };
 }
 
 function checkPng(key: string, bytes: Buffer) {
