@@ -127,6 +127,13 @@ describe("page metadata", () => {
     );
   });
 
+  it("refuses a malformed Search Console verification token", () => {
+    const copy = { ...site, searchConsole: { googleVerification: "<meta name=x>" } };
+    expect(() => buildSeo({ ...sources, site: copy })).toThrow(
+      /site\.ts › searchConsole\.googleVerification : jeton de vérification Google attendu/,
+    );
+  });
+
   it("refuses a site address with a trailing slash", () => {
     expect(() => buildSeo({ ...sources, siteUrl: `${siteUrl}/` })).toThrow(/site\.ts › siteUrl/);
   });
