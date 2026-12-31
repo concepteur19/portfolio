@@ -10,7 +10,9 @@ const Analytics = () => {
   if (!websiteId) return null;
   return (
     <Script
-      id="umami"
+      // Never the bare "umami" id: browsers expose elements by id on window, so window.umami would be
+      // this tag and the tracker would skip defining window.umami.track (custom events lost).
+      id="umami-tracker"
       src="https://cloud.umami.is/script.js"
       strategy="afterInteractive"
       data-website-id={websiteId}
