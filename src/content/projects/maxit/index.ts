@@ -10,7 +10,7 @@ export default {
   summary:
     "Les offres d'Orange Cameroun dans MaxIt, de l'écran au serveur : souscription, paiement Orange Money, SMS de confirmation et suivi en production.",
   context: "orange-cameroun",
-  organization: "Orange Cameroun (mission INGSi, Sprint Pay)",
+  organization: "Orange Cameroun (mission Sprint Pay)",
   period: { start: "2025-09" },
   role: "Développeur fullstack : écrans, services côté serveur, mises en production et suivi",
   technologies: ["ASP.NET Core", "React", "TypeScript", "Taro", "OpenShift", "Grafana"],
@@ -19,7 +19,7 @@ export default {
       "Orange Cameroun vend une partie de ses offres dans MaxIt, son application utilisée par des millions de clients. Chaque offre a son parcours : le client choisit, paie, reçoit une confirmation et l'offre s'active.",
     problem:
       "Une offre passe par l'écran, le paiement, les SMS et les systèmes d'Orange. Si une étape échoue sans explication, le client abandonne ou paie sans rien recevoir.",
-    role: "En mission pour INGSi (Sprint Pay) à la Digital Factory, je travaille des deux côtés : les écrans que voit le client et les services qui traitent sa demande. Je prépare aussi les mises en production avec l'équipe d'exploitation.",
+    role: "En mission pour Sprint Pay à la Digital Factory, je travaille des deux côtés : les écrans que voit le client et les services qui traitent sa demande. Je prépare aussi les mises en production avec l'équipe d'exploitation.",
     solution: [
       "Des parcours de souscription complets : choix de l'offre, paiement par Orange Money, crédit ou points, puis confirmation par SMS.",
       "Des messages clairs quand quelque chose bloque, par exemple un solde Orange Money insuffisant ou un paiement encore en attente.",

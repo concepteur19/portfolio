@@ -3,8 +3,8 @@ import type { ExperienceInput } from "./schema";
 export const experiences = [
   {
     id: "ingsi-orange",
-    role: "Développeur d'Applications Fullstack",
-    organization: "INGSi (Sprint Pay)",
+    role: "Ingénieur des Systèmes d'Information",
+    organization: "Sprint Pay",
     client: "Orange Cameroun, Digital Factory",
     location: "Douala",
     start: "2025-09",
