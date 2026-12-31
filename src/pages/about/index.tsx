@@ -5,6 +5,7 @@ import type { GetStaticProps } from "next";
 import { BsDownload } from "react-icons/bs";
 import Margin from "@/components/base/Margin";
 import SocialIcon from "@/components/base/SocialIcon";
+import { track } from "@/components/analytics/track";
 import { buttonClasses } from "@/components/base/buttonClasses";
 import Experience from "@/components/sections/Experience";
 import portrait from "@/assets/images/pro.jpg";
@@ -133,6 +134,7 @@ const About = ({ profile, tagline, experiences, skillGroups, education }: AboutP
                   aria-label={social.label}
                   target={isMail ? undefined : "_blank"}
                   rel={isMail ? undefined : "noopener noreferrer"}
+                  onClick={() => track({ name: "contact", canal: social.network, origine: "a-propos" })}
                   className="inline-flex min-h-11 items-center gap-3 underline-offset-4 hover:text-ink hover:underline"
                 >
                   <SocialIcon network={social.network} />
@@ -145,6 +147,7 @@ const About = ({ profile, tagline, experiences, skillGroups, education }: AboutP
         <a
           href={profile.cv.path}
           download={profile.cv.downloadName}
+          onClick={() => track({ name: "cv-telecharge", origine: "a-propos" })}
           className={buttonClasses.secondary}
         >
           <BsDownload aria-hidden="true" /> Télécharger mon CV

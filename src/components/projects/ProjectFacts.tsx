@@ -40,7 +40,7 @@ const ProjectFacts: React.FC<{ project: ProjectView }> = ({ project }) => {
         </div>
       </dl>
       {note && <p className="text-sm italic text-pencil">{note}</p>}
-      <ProjectLinks links={project.links} title={project.title} />
+      <ProjectLinks projectId={project.id} links={project.links} title={project.title} />
     </aside>
   );
 };

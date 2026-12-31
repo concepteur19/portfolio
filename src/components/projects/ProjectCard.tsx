@@ -1,6 +1,7 @@
 import Link from "next/link";
 import React from "react";
 import Annotation from "@/components/base/Annotation";
+import { track, type Origin } from "@/components/analytics/track";
 import type { ProjectView } from "@/content/projects/load";
 import { contextClasses } from "./contextClasses";
 import ProjectCover from "./ProjectCover";
@@ -25,9 +26,19 @@ export const ContextChip: React.FC<{ project: ProjectView }> = ({ project }) => 
   </span>
 );
 
-const TitleLink: React.FC<{ project: ProjectView; className?: string }> = ({ project, className = "" }) => (
+// Spec 003: every way into a project page counts one « projet-ouvert » with its origin.
+// ProjectCard and ProjectFeature are used on the home page, ProjectEntry on /projects.
+const opened = (project: ProjectView, origin: Origin) => () =>
+  track({ name: "projet-ouvert", projet: project.id, origine: origin });
+
+const TitleLink: React.FC<{ project: ProjectView; origin: Origin; className?: string }> = ({
+  project,
+  origin,
+  className = "",
+}) => (
   <Link
     href={`/projects/${project.id}`}
+    onClick={opened(project, origin)}
     className={`decoration-ink decoration-2 underline-offset-4 hover:text-ink hover:underline ${className}`}
   >
     {project.title}
@@ -35,12 +46,19 @@ const TitleLink: React.FC<{ project: ProjectView; className?: string }> = ({ pro
 );
 
 // The cover is a duplicate link for the pointer: out of the tab order and of screen readers.
-const CoverLink: React.FC<{ project: ProjectView; sizes: string; preload?: boolean }> = ({
+const CoverLink: React.FC<{ project: ProjectView; origin: Origin; sizes: string; preload?: boolean }> = ({
   project,
+  origin,
   sizes,
   preload,
 }) => (
-  <Link href={`/projects/${project.id}`} tabIndex={-1} aria-hidden="true" className="block">
+  <Link
+    href={`/projects/${project.id}`}
+    onClick={opened(project, origin)}
+    tabIndex={-1}
+    aria-hidden="true"
+    className="block"
+  >
     {/* Lists show one handwritten note at most: the sketch note stays on the project page. */}
     <ProjectCover
       cover={project.cover}
@@ -68,13 +86,13 @@ export const ProjectCard: React.FC<CardProps> = ({
   const note = visibilityNotes[project.visibility];
   return (
     <article className="flex flex-col gap-3">
-      {project.hasVisual && <CoverLink project={project} sizes={sizes} />}
+      {project.hasVisual && <CoverLink project={project} origin="accueil" sizes={sizes} />}
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
         <ContextChip project={project} />
         <span className="text-pencil">{project.periodLabel}</span>
       </p>
       <Heading className="text-lg font-bold leading-snug text-balance">
-        <TitleLink project={project} />
+        <TitleLink project={project} origin="accueil" />
       </Heading>
       <p className="text-pencil">{project.summary}</p>
       <p className="text-sm text-pencil">
@@ -83,7 +101,7 @@ export const ProjectCard: React.FC<CardProps> = ({
       </p>
       <div>
         {note && <p className="text-sm italic text-pencil">{note}</p>}
-        <ProjectLinks links={project.links} title={project.title} />
+        <ProjectLinks projectId={project.id} links={project.links} title={project.title} />
       </div>
     </article>
   );
@@ -97,7 +115,7 @@ export const ProjectFeature: React.FC<{ project: ProjectView }> = ({ project }) 
     <article className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
       <div className="space-y-4">
         <h3 className="text-xl font-bold leading-tight text-balance md:text-2xl">
-          <TitleLink project={project} />
+          <TitleLink project={project} origin="accueil" />
         </h3>
         <p className="max-w-[60ch] text-lg">{project.summary}</p>
         <p className="max-w-[60ch] text-pencil">
@@ -112,15 +130,16 @@ export const ProjectFeature: React.FC<{ project: ProjectView }> = ({ project }) 
         <div className="flex flex-wrap items-center gap-x-5">
           <Link
             href={`/projects/${project.id}`}
+            onClick={opened(project, "accueil")}
             className="inline-flex min-h-11 items-center text-sm font-bold text-ink underline decoration-rule decoration-2 underline-offset-4 hover:decoration-ink"
           >
             Lire l&apos;étude de cas<span className="sr-only"> de {project.title}</span>
           </Link>
-          <ProjectLinks links={project.links} title={project.title} />
+          <ProjectLinks projectId={project.id} links={project.links} title={project.title} />
         </div>
       </div>
       {project.hasVisual && (
-        <CoverLink project={project} sizes="(min-width: 1280px) 416px, 100vw" />
+        <CoverLink project={project} origin="accueil" sizes="(min-width: 1280px) 416px, 100vw" />
       )}
     </article>
   );
@@ -155,7 +174,7 @@ export const ProjectEntry: React.FC<{ project: ProjectView; compact?: boolean }>
     >
       <div className="space-y-2">
         <h3 className={`font-bold leading-snug text-balance ${compact ? "text-base" : "text-lg"}`}>
-          <TitleLink project={project} />
+          <TitleLink project={project} origin="projets" />
         </h3>
         <p className="max-w-[65ch] text-pencil">{project.summary}</p>
         <p className="text-sm text-pencil">
@@ -163,10 +182,10 @@ export const ProjectEntry: React.FC<{ project: ProjectView; compact?: boolean }>
           {technologyLine(project, 8)}
         </p>
         {note && <p className="text-sm italic text-pencil">{note}</p>}
-        <ProjectLinks links={project.links} title={project.title} />
+        <ProjectLinks projectId={project.id} links={project.links} title={project.title} />
       </div>
       {project.hasVisual && (
-        <CoverLink project={project} sizes="(min-width: 640px) 224px, 100vw" />
+        <CoverLink project={project} origin="projets" sizes="(min-width: 640px) 224px, 100vw" />
       )}
     </article>
   );

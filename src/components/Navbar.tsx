@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import Link from "next/link";
+import { track } from "@/components/analytics/track";
 import { BsList, BsMoon, BsSun } from "react-icons/bs";
 import Image, { type StaticImageData } from "next/image";
 import { useTheme } from "@/contexts/themeContext";
@@ -46,7 +47,14 @@ function Navbar({ src }: { src: StaticImageData }) {
     links.map((item) => (
       <li key={item.href}>
         {item.href.startsWith("mailto:") ? (
-          <a href={item.href} onClick={onClick} className={linkClass(false)}>
+          <a
+            href={item.href}
+            onClick={() => {
+              track({ name: "contact", canal: "email", origine: "navigation" });
+              onClick?.();
+            }}
+            className={linkClass(false)}
+          >
             {item.label}
           </a>
         ) : (

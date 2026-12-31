@@ -7,6 +7,7 @@ import profileImg from "@/assets/images/pro.jpeg";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMeta from "@/components/base/PageMeta";
+import Analytics from "@/components/analytics/Analytics";
 import type { PageMetaView } from "@/content/seo";
 
 // Downloaded at build time and served by the site as woff2, with metric fallbacks
@@ -47,6 +48,7 @@ export default function App({ Component, pageProps }: AppProps<{ meta?: PageMeta
         </main>
         <Footer />
       </div>
+      <Analytics />
     </ThemeProvider>
   );
 }
