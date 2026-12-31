@@ -142,16 +142,6 @@ export const siteSchema = z.strictObject({
     websiteId: z.uuid("identifiant de site Umami (UUID) attendu").optional(),
   }),
   privacyNote: nonEmpty.max(80, "80 caractères au maximum"),
-  // Google Search Console ownership check (spec 003, D3): the content of the
-  // google-site-verification meta tag, rendered on every page by _document.
-  searchConsole: z
-    .strictObject({
-      googleVerification: z
-        .string()
-        .regex(/^[A-Za-z0-9_-]{20,100}$/, "jeton de vérification Google attendu")
-        .optional(),
-    })
-    .optional(),
 });
 
 export type SocialLinkInput = z.input<typeof socialLinkSchema>;
