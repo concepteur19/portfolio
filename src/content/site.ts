@@ -34,6 +34,6 @@ export const site: SiteInput = {
   },
   // Umami Cloud website id (spec 003, research R1). Not a secret: it appears in the HTML
   // of every page. Absent, no measurement script is loaded.
-  analytics: {},
+  analytics: { websiteId: "212df3dd-7649-40e2-95c9-85d68150ef73" },
   privacyNote: "Mesure d'audience anonyme, sans cookie.",
 };
