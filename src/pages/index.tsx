@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { GetStaticProps } from "next";
-import Head from "next/head";
 import Home, { type HomeProps } from "@/components/sections/Home";
 import {
   getCurrentRole,
@@ -11,11 +10,12 @@ import {
   getProfile,
 } from "@/content";
 import { getFeaturedProjects } from "@/content/projects/load";
+import { getPageMeta, type PageMetaView } from "@/content/seo";
 
 // Short career on the home page: at most 4 lines (spec 004, FR-003).
 const CAREER_LINES = 4;
 
-export const getStaticProps: GetStaticProps<HomeProps> = () => {
+export const getStaticProps: GetStaticProps<HomeProps & { meta: PageMetaView }> = () => {
   const profile = getProfile();
 
   const cvFile = path.join(process.cwd(), "public", profile.cv.path);
@@ -33,20 +33,14 @@ export const getStaticProps: GetStaticProps<HomeProps> = () => {
       experienceLabel: getExperienceSummary(new Date()).label,
       everydaySkills: getEverydaySkills(),
       featuredProjects: getFeaturedProjects(),
+      meta: getPageMeta("/"),
     },
     // Regenerated daily on Vercel so the experience duration stays current.
     revalidate: 86400,
   };
 };
 
+// Title, description and share tags come from `meta`, rendered by _app (spec 003).
 export default function Index(props: HomeProps) {
-  const { displayName, title } = props.profile;
-  return (
-    <>
-      <Head>
-        <title>{`${displayName} · ${title}`}</title>
-      </Head>
-      <Home {...props} />
-    </>
-  );
+  return <Home {...props} />;
 }

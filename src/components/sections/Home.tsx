@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { track } from "@/components/analytics/track";
 import { BsArrowRight, BsDownload } from "react-icons/bs";
 import Margin from "@/components/base/Margin";
 import { buttonClasses } from "@/components/base/buttonClasses";
@@ -61,7 +62,12 @@ function Home({
             <Link href="/projects" className={buttonClasses.primary}>
               Voir mes projets
             </Link>
-            <a href={profile.cv.path} download={profile.cv.downloadName} className={buttonClasses.secondary}>
+            <a
+              href={profile.cv.path}
+              download={profile.cv.downloadName}
+              onClick={() => track({ name: "cv-telecharge", origine: "accueil" })}
+              className={buttonClasses.secondary}
+            >
               <BsDownload aria-hidden="true" /> Télécharger mon CV
             </a>
           </div>

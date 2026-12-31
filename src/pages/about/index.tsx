@@ -1,4 +1,3 @@
-import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -6,6 +5,7 @@ import type { GetStaticProps } from "next";
 import { BsDownload } from "react-icons/bs";
 import Margin from "@/components/base/Margin";
 import SocialIcon from "@/components/base/SocialIcon";
+import { track } from "@/components/analytics/track";
 import { buttonClasses } from "@/components/base/buttonClasses";
 import Experience from "@/components/sections/Experience";
 import portrait from "@/assets/images/pro.jpg";
@@ -21,6 +21,7 @@ import {
   type Profile,
   type SkillGroup,
 } from "@/content";
+import { getPageMeta, type PageMetaView } from "@/content/seo";
 
 type AboutProps = {
   profile: Profile;
@@ -28,6 +29,7 @@ type AboutProps = {
   experiences: { main: Entry[]; early: Entry[] };
   skillGroups: SkillGroup[];
   education: Education[];
+  meta: PageMetaView;
 };
 
 export const getStaticProps: GetStaticProps<AboutProps> = () => {
@@ -39,6 +41,7 @@ export const getStaticProps: GetStaticProps<AboutProps> = () => {
       experiences: getExperiences(),
       skillGroups: getSkillGroups(),
       education: getEducation(),
+      meta: getPageMeta("/about"),
     },
     // Regenerated daily on Vercel so the experience duration stays current.
     revalidate: 86400,
@@ -49,11 +52,6 @@ export const getStaticProps: GetStaticProps<AboutProps> = () => {
 // education, then contact and CV. It carries what the home page no longer shows.
 const About = ({ profile, tagline, experiences, skillGroups, education }: AboutProps) => (
   <div className="notebook space-y-20 py-10">
-    <Head>
-      <title>{`À propos · ${profile.displayName}`}</title>
-      <meta name="description" content={tagline} />
-    </Head>
-
     <Margin as="section" margin={profile.location} aria-labelledby="about-title">
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]">
         <div className="max-w-[70ch] space-y-5">
@@ -136,6 +134,7 @@ const About = ({ profile, tagline, experiences, skillGroups, education }: AboutP
                   aria-label={social.label}
                   target={isMail ? undefined : "_blank"}
                   rel={isMail ? undefined : "noopener noreferrer"}
+                  onClick={() => track({ name: "contact", canal: social.network, origine: "a-propos" })}
                   className="inline-flex min-h-11 items-center gap-3 underline-offset-4 hover:text-ink hover:underline"
                 >
                   <SocialIcon network={social.network} />
@@ -145,7 +144,12 @@ const About = ({ profile, tagline, experiences, skillGroups, education }: AboutP
             );
           })}
         </ul>
-        <a href={profile.cv.path} download={profile.cv.downloadName} className={buttonClasses.secondary}>
+        <a
+          href={profile.cv.path}
+          download={profile.cv.downloadName}
+          onClick={() => track({ name: "cv-telecharge", origine: "a-propos" })}
+          className={buttonClasses.secondary}
+        >
           <BsDownload aria-hidden="true" /> Télécharger mon CV
         </a>
       </div>

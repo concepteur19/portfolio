@@ -9,9 +9,9 @@ export const experiences = [
     location: "Douala",
     start: "2025-09",
     achievements: [
-      "Développement et évolution des WebViews commerciales de la super app MaxIt (Orange Bonus, BIM, Sembewoila, Homebox, Univers Premium) et du frontend des mini apps Univers Jeunes et Résultats officiels.",
-      "Migration de microservices ASP.NET Core de Kubernetes vers OpenShift : Routes, Services et ports de conteneurs.",
-      "Mises en production avec l'équipe d'exploitation (RUN) et supervision : tableaux de bord Grafana sur OpenShift, KPI d'engagement suivis sur Matomo.",
+      "Offres commerciales de la super app MaxIt, de l'écran au serveur (ASP.NET Core) : souscription, paiement Orange Money, SMS de confirmation et messages d'erreur, notamment pour WelcomePack et Orange Bonus.",
+      "Frontend des mini apps Univers Jeunes, l'espace des 15-35 ans, et Résultats officiels, la consultation des résultats d'examens nationaux.",
+      "Migration de services vers OpenShift, mises en production avec l'équipe d'exploitation et suivi avec des tableaux de bord Grafana.",
     ],
     section: "main",
   },
@@ -59,7 +59,7 @@ export const experiences = [
     start: "2023-02",
     end: "2024-02",
     achievements: [
-      "Développement du frontend Angular de 3 applications clientes : location de véhicules et de logements (Kahak Residency), gestion de loterie, suivi de patients.",
+      "Développement du frontend Angular de 3 applications clientes : location de véhicules et de logements, gestion de loterie, suivi de patients.",
       "Conception de l'architecture fonctionnelle de ces applications et maintenance des applications internes, en méthode Agile.",
     ],
     section: "main",

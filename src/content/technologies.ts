@@ -37,6 +37,10 @@ export const technologies: Technology[] = [
   { slug: "redis", name: "Redis", aliases: [], category: "data" },
   { slug: "typeorm", name: "TypeORM", aliases: [], category: "data" },
   { slug: "supabase", name: "Supabase", aliases: [], category: "data" },
+  { slug: "postgresql", name: "PostgreSQL", aliases: ["Postgres"], category: "data" },
+  { slug: "livewire", name: "Livewire", aliases: [], category: "backend" },
+  { slug: "filament", name: "Filament", aliases: [], category: "backend" },
+  { slug: "motion", name: "Motion", aliases: ["Framer Motion"], category: "frontend" },
   { slug: "stripe", name: "Stripe", aliases: [], category: "backend" },
   { slug: "deepl", name: "DeepL", aliases: [], category: "backend" },
   { slug: "docker", name: "Docker", aliases: [], category: "devops" },
@@ -50,6 +54,7 @@ export const technologies: Technology[] = [
   { slug: "jest", name: "Jest", aliases: [], category: "tools" },
   { slug: "vitest", name: "Vitest", aliases: [], category: "tools" },
   { slug: "playwright", name: "Playwright", aliases: [], category: "tools" },
+  { slug: "pest", name: "Pest", aliases: [], category: "tools" },
 ];
 
 const key = (value: string) => value.toLowerCase().replace(/[\s.\-_]/g, "");

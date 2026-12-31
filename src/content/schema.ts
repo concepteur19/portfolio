@@ -126,18 +126,38 @@ export const navItemSchema = z.strictObject({
   label: nonEmpty,
 });
 
+// Spec 003, FR-001: a page description between 50 and 160 characters.
+export const pageDescription = z
+  .string()
+  .trim()
+  .min(50, "50 caractères au minimum")
+  .max(160, "160 caractères au maximum");
+
+const pageText = z.strictObject({ title: nonEmpty, description: pageDescription });
+
+export const siteSchema = z.strictObject({
+  siteName: nonEmpty,
+  pages: z.strictObject({ projects: pageText, about: pageText, notFound: pageText }),
+  analytics: z.strictObject({
+    websiteId: z.uuid("identifiant de site Umami (UUID) attendu").optional(),
+  }),
+  privacyNote: nonEmpty.max(80, "80 caractères au maximum"),
+});
+
 export type SocialLinkInput = z.input<typeof socialLinkSchema>;
 export type ProfileInput = z.input<typeof profileSchema>;
 export type ExperienceInput = z.input<typeof experienceSchema>;
 export type EducationInput = z.input<typeof educationSchema>;
 export type SkillGroupInput = z.input<typeof skillGroupSchema>;
 export type NavItemInput = z.input<typeof navItemSchema>;
+export type SiteInput = z.input<typeof siteSchema>;
 
 export type Profile = z.output<typeof profileSchema>;
 export type Experience = z.output<typeof experienceSchema>;
 export type Education = z.output<typeof educationSchema>;
 export type SkillGroup = z.output<typeof skillGroupSchema>;
 export type NavItem = z.output<typeof navItemSchema>;
+export type Site = z.output<typeof siteSchema>;
 
 function formatPath(path: PropertyKey[]): string {
   return path
