@@ -5,6 +5,8 @@
 import clickSchool from "./click-school";
 import connecteur360 from "./connecteur360";
 import foodAnimation from "./food-animation";
+import fretlink from "./fretlink";
+import hakuStudio from "./haku-studio";
 import kibreeze from "./kibreeze";
 import koli from "./koli";
 import maxit from "./maxit";
@@ -21,7 +23,9 @@ export const projectEntries: { file: string; data: unknown }[] = [
   { file: "subscribe/index.ts", data: subscribe },
   { file: "wedding-passport/index.ts", data: weddingPassport },
   { file: "whatsapp-qr/index.ts", data: whatsappQr },
+  { file: "fretlink/index.ts", data: fretlink },
   { file: "koli/index.ts", data: koli },
+  { file: "haku-studio/index.ts", data: hakuStudio },
   { file: "click-school/index.ts", data: clickSchool },
   { file: "rest-countries/index.ts", data: restCountries },
   { file: "food-animation/index.ts", data: foodAnimation },
