@@ -10,7 +10,7 @@ export const profile = {
   pitch:
     "Je construis des applications web et mobiles, de l'écran jusqu'au serveur, et je les suis une fois en ligne.",
   bio: [
-    "Je travaille pour INGSi (Sprint Pay), en mission à la Digital Factory d'Orange Cameroun. Je fais les écrans de souscription que voit le client, et les services qui traitent son paiement, lui envoient le SMS de confirmation et activent l'offre. Ces derniers mois, j'ai travaillé sur WelcomePack et Orange Bonus, et avant cela sur les mini apps Univers Jeunes et Résultats officiels.",
+    "Je suis ingénieur des systèmes d'information chez Sprint Pay, en mission à la Digital Factory d'Orange Cameroun. Je fais les écrans de souscription que voit le client, et les services qui traitent son paiement, lui envoient le SMS de confirmation et activent l'offre. Ces derniers mois, j'ai travaillé sur WelcomePack et Orange Bonus, et avant cela sur les mini apps Univers Jeunes et Résultats officiels.",
     "Je suis aussi co-fondateur de PhiBrain Inc SARL, où j'ai conçu Clickschool, une plateforme de gestion scolaire. En freelance, j'ai livré Kibreeze, le site d'une agence de séjours à Kribi, et Connecteur360, une plateforme d'investissement entre le Canada et le Cameroun. Pour des mariages de proches, j'ai fait un faire-part en forme de passeport et des invitations à QR code qui ouvrent WhatsApp.",
     "De 2024 à 2025, j'ai enseigné l'informatique au collège et au lycée, ce qui m'a appris à expliquer sans jargon. En dehors du code, je dessine et je regarde de près le travail des artistes qui soignent chaque détail.",
   ],
