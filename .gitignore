@@ -34,3 +34,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated at build time (spec 003)
+/public/og/
+/public/sitemap.xml
+/public/robots.txt
