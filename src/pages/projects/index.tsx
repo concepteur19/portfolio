@@ -76,10 +76,9 @@ const Index = ({ projects, options }: ProjectsProps) => {
             Quelques projets sur lesquels j&apos;ai travaillé.
           </h1>
           <p className="max-w-[70ch] text-lg text-pencil">
-            Voici les projets sur lesquels j&apos;ai travaillé en tant qu&apos;indépendant,
-            employé et membre d&apos;un collectif. Cette liste contient des projets concrets
-            (résolution d&apos;une problématique) mais aussi de petits projets fun et des
-            challenges.
+            Des projets pour des clients en freelance, pour mes employeurs et pour des proches,
+            avec pour chacun le besoin de départ et ce que j&apos;ai fait. Les petits challenges
+            front-end sont regroupés en bas de page, dans les Labs.
           </p>
         </div>
       </Margin>
