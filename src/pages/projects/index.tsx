@@ -2,7 +2,6 @@ import Margin from "@/components/base/Margin";
 import { ProjectEntry, ProjectMargin } from "@/components/projects/ProjectCard";
 import ProjectFilters from "@/components/projects/ProjectFilters";
 import type { GetStaticProps } from "next";
-import Head from "next/head";
 import { useRouter } from "next/router";
 import React, { useMemo } from "react";
 import {
@@ -11,15 +10,15 @@ import {
   splitLabs,
   type ProjectFilter,
 } from "@/content/filters";
-import { getProfile } from "@/content";
 import {
   getFilterOptions,
   getProjects,
   type FilterOptions,
   type ProjectView,
 } from "@/content/projects/load";
+import { getPageMeta, type PageMetaView } from "@/content/seo";
 
-type ProjectsProps = { projects: ProjectView[]; options: FilterOptions; displayName: string };
+type ProjectsProps = { projects: ProjectView[]; options: FilterOptions; meta: PageMetaView };
 
 export const getStaticProps: GetStaticProps<ProjectsProps> = () => {
   const projects = getProjects();
@@ -27,7 +26,7 @@ export const getStaticProps: GetStaticProps<ProjectsProps> = () => {
     props: {
       projects,
       options: getFilterOptions(projects),
-      displayName: getProfile().displayName,
+      meta: getPageMeta("/projects"),
     },
   };
 };
@@ -47,7 +46,7 @@ const ProjectList = ({ projects, labs = false }: { projects: ProjectView[]; labs
     ))}
   </ol>
 );
-const Index = ({ projects, options, displayName }: ProjectsProps) => {
+const Index = ({ projects, options }: ProjectsProps) => {
   const router = useRouter();
   const known = useMemo(
     () => ({
@@ -71,9 +70,6 @@ const Index = ({ projects, options, displayName }: ProjectsProps) => {
 
   return (
     <div className="notebook space-y-10 py-10">
-      <Head>
-        <title>{`Projets · ${displayName}`}</title>
-      </Head>
       <Margin>
         <div className="space-y-4">
           <h1 className="max-w-[24ch] text-2xl font-extrabold tracking-tight text-balance md:text-3xl">

@@ -1,4 +1,3 @@
-import Head from "next/head";
 import Link from "next/link";
 import React from "react";
 import type { GetStaticPaths, GetStaticProps } from "next";
@@ -9,9 +8,9 @@ import Gallery from "@/components/projects/Gallery";
 import ProjectCover from "@/components/projects/ProjectCover";
 import ProjectFacts from "@/components/projects/ProjectFacts";
 import { getProject, getProjectIds, type ProjectView } from "@/content/projects/load";
-import { siteUrl } from "@/content/site";
+import { getPageMeta, type PageMetaView } from "@/content/seo";
 
-type ProjectPageProps = { project: ProjectView };
+type ProjectPageProps = { project: ProjectView; meta: PageMetaView };
 
 export const getStaticPaths: GetStaticPaths = () => ({
   paths: getProjectIds().map((id) => ({ params: { id } })),
@@ -19,27 +18,15 @@ export const getStaticPaths: GetStaticPaths = () => ({
 });
 
 export const getStaticProps: GetStaticProps<ProjectPageProps> = ({ params }) => ({
-  props: { project: getProject(String(params?.id)) },
+  props: {
+    project: getProject(String(params?.id)),
+    meta: getPageMeta(`/projects/${String(params?.id)}`),
+  },
 });
 
 const ProjectPage = ({ project }: ProjectPageProps) => {
-  const pageTitle = `${project.title} · Zobel Nguening`;
-  // Share images only exist for image covers; spec 003 will generate the others.
-  const shareImage =
-    project.cover.kind === "image" ? new URL(project.cover.image.src, siteUrl).href : undefined;
-
   return (
     <article className="notebook py-10">
-      <Head>
-        <title>{pageTitle}</title>
-        <meta name="description" content={project.summary} />
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={project.summary} />
-        <meta property="og:url" content={new URL(`/projects/${project.id}`, siteUrl).href} />
-        {shareImage && <meta property="og:image" content={shareImage} />}
-      </Head>
-
       <Margin
         margin={
           <Link

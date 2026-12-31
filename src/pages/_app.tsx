@@ -6,6 +6,8 @@ import React from "react";
 import profileImg from "@/assets/images/pro.jpeg";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageMeta from "@/components/base/PageMeta";
+import type { PageMetaView } from "@/content/seo";
 
 // Downloaded at build time and served by the site as woff2, with metric fallbacks
 // so the layout does not jump while they load (spec 004, research R2).
@@ -26,9 +28,10 @@ const kalam = Kalam({
   variable: "--font-kalam",
 });
 
-export default function App({ Component, pageProps }: AppProps) {
+export default function App({ Component, pageProps }: AppProps<{ meta?: PageMetaView }>) {
   return (
     <ThemeProvider>
+      {pageProps.meta && <PageMeta meta={pageProps.meta} />}
       <div
         className={`${atkinson.variable} ${kalam.variable} flex min-h-screen w-full flex-col font-sans bg-paper text-graphite`}
       >

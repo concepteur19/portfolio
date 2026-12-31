@@ -1,6 +1,7 @@
-import type { NavItemInput } from "./schema";
+import type { NavItemInput, SiteInput } from "./schema";
 
-// Absolute URLs (share previews). Spec 003 may move the site to a custom domain.
+// Absolute URLs (canonical addresses, sitemap, share images, structured data) all derive
+// from this single value (spec 003, FR-003). A custom domain changes only this line.
 export const siteUrl = "https://portfolio-phi-one-99.vercel.app";
 
 // "Contact" is added by the navigation as a mailto: link until spec 005 brings a page.
@@ -9,3 +10,30 @@ export const navItems = [
   { href: "/projects", label: "Projets" },
   { href: "/about", label: "À propos" },
 ] satisfies NavItemInput[];
+
+// Search and sharing (spec 003): page titles and descriptions that do not come from the
+// profile or a project fiche. Descriptions: 50 to 160 characters, one per page.
+export const site: SiteInput = {
+  siteName: "Zobel Nguening",
+  pages: {
+    projects: {
+      title: "Projets",
+      description:
+        "Mini apps, plateformes web et challenges front-end de Zobel Nguening, avec le contexte, le rôle tenu et les technologies de chaque projet.",
+    },
+    about: {
+      title: "À propos",
+      description:
+        "Parcours, compétences et formation de Zobel Nguening, ingénieur logiciel fullstack à Douala : React, ASP.NET Core, Laravel.",
+    },
+    notFound: {
+      title: "Page introuvable",
+      description:
+        "Cette adresse ne correspond à aucune page du portfolio de Zobel Nguening.",
+    },
+  },
+  // Umami Cloud website id (spec 003, research R1). Not a secret: it appears in the HTML
+  // of every page. Absent, no measurement script is loaded.
+  analytics: {},
+  privacyNote: "Mesure d'audience anonyme, sans cookie.",
+};
